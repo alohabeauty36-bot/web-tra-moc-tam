@@ -144,7 +144,7 @@ Rồi báo cho Google: vào [Google Search Console](https://search.google.com/se
 | Thấy                                                      | Nguyên nhân và cách sửa                                                                                                           |
 | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | `Thiếu hoặc sai cài đặt trong file .env` khi build        | Chưa có `.env.production`, hoặc địa chỉ thiếu `https://`. Câu lỗi ghi rõ dòng nào                                                 |
-| Trang hiện "Cửa hàng đang tạm đóng"                       | Chưa bật cửa hàng ở trang quản trị, Bán lẻ                                                                                        |
+| Trang hiện "Cửa hàng đang tạm nghỉ"                       | Chưa bật cửa hàng ở trang quản trị, Bán lẻ                                                                                        |
 | Xem được hàng nhưng đặt hàng báo "Không nối được máy chủ" | Địa chỉ web ở trang quản trị khác `NEXT_PUBLIC_SITE_URL` (hay gặp: thừa `www`, `http` thay vì `https`)                            |
 | Nút Google không hiện, hoặc báo "origin is not allowed"   | Chưa điền đúng địa chỉ web ở Authorized JavaScript origins. Sửa xong chờ vài phút                                                 |
 | 502 Bad Gateway                                           | Web chưa chạy. Xem `journalctl -u tra-moc-tam -n 100`, hay gặp là chưa `npm run build`                                            |

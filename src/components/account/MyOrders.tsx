@@ -32,6 +32,7 @@ const countOf = (counts: OrderPage["counts"], statuses: OrderStatus[]) =>
 
 export const MyOrders = () => (
   <MembersOnly
+    title="Tài khoản"
     why="Đăng nhập để xem mọi đơn, điểm tích được và mua lại nhanh."
     extra={
       <Link href="/don-hang" className="btn btn-line">

@@ -9,26 +9,39 @@ import { session } from "@/lib/store/session";
 import { useReady } from "@/lib/store/stored";
 
 /** Phần cần đăng nhập. Chưa đăng nhập thì mời đăng nhập, xong quay lại đúng trang. */
-export function MembersOnly({ why, children, extra }: { why: string; children: ReactNode; extra?: ReactNode }) {
+export function MembersOnly({
+  title,
+  why,
+  children,
+  extra,
+}: {
+  title?: string;
+  why: string;
+  children: ReactNode;
+  extra?: ReactNode;
+}) {
   const ready = useReady();
   const me = session.use();
   const path = usePathname();
   if (!ready) return <Loading />;
   if (me) return children;
   return (
-    <Notice
-      title="Bạn chưa đăng nhập"
-      action={
-        <>
-          <Link href={`/dang-nhap?ve=${path}`} className="btn btn-main">
-            Đăng nhập
-          </Link>
-          {extra}
-        </>
-      }
-    >
-      {why}
-    </Notice>
+    <>
+      {title && <h1 className="title lg:text-[40px]">{title}</h1>}
+      <Notice
+        title="Bạn chưa đăng nhập"
+        action={
+          <>
+            <Link href={`/dang-nhap?ve=${path}`} className="btn btn-main">
+              Đăng nhập
+            </Link>
+            {extra}
+          </>
+        }
+      >
+        {why}
+      </Notice>
+    </>
   );
 }
 

@@ -28,7 +28,7 @@ export function Balance({ points: given }: { points?: Points }) {
         <h1 id="chao" className="text-[26px] leading-[34px] font-bold break-words">
           Chào {me?.name || "bạn"}
         </h1>
-        <p className="text-forest-ink min-h-[22px]">{about}</p>
+        <p className="text-white min-h-[22px]">{about}</p>
       </div>
       {!load.error && (
         <p className="flex items-baseline gap-2.5">
@@ -46,7 +46,7 @@ export function Balance({ points: given }: { points?: Points }) {
               style={{ width: `${Math.min(100, (tier.spent / next.from) * 100)}%` }}
             />
           </div>
-          <p className="text-forest-ink text-[15px]">
+          <p className="text-white text-[15px]">
             Đã mua {money(tier.spent)}. Mua thêm {money(next.from - tier.spent)} để lên hạng {next.name}.
           </p>
         </div>

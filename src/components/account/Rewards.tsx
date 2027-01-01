@@ -10,7 +10,7 @@ import { Balance } from "./Balance";
 import { LoadError, MembersOnly } from "./MembersOnly";
 
 export const Rewards = () => (
-  <MembersOnly why="Đăng nhập để tích điểm khi mua hàng và đổi lấy quà.">
+  <MembersOnly title="Điểm và quà tặng" why="Đăng nhập để tích điểm khi mua hàng và đổi lấy quà.">
     <List />
   </MembersOnly>
 );

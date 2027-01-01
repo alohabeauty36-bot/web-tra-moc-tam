@@ -19,7 +19,7 @@ export function AddButton({ product }: { product: Product }) {
       type="button"
       disabled={!product.in_stock}
       onClick={add}
-      aria-label={product.in_stock ? `Thêm ${product.name} vào giỏ` : `${product.name} đã hết hàng`}
+      aria-label={product.in_stock ? `Thêm vào giỏ: ${product.name}` : `${product.name} đã hết hàng`}
       className="bg-green-soft text-green-ink hover:bg-green disabled:bg-photo disabled:text-muted rounded-btn min-h-11 text-[15px] font-semibold transition-colors hover:text-white"
     >
       {product.in_stock ? "Thêm vào giỏ" : "Hết hàng"}
