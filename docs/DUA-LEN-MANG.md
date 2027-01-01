@@ -24,7 +24,7 @@ Cần Node.js từ 20.9, nên dùng bản LTS mới nhất. Dựng web cần kho
 
 ## A. Hosting có Node.js (cPanel)
 
-1. Tải toàn bộ mã lên một thư mục ngoài `public_html`, ví dụ `web-tra-moc-tam`. Không tải `node_modules`.
+1. Tải toàn bộ mã lên một thư mục ngoài `public_html`, ví dụ `web-tra-moc-tam`. Không tải `node_modules` và `.env.local` (cài đặt chạy thử trên máy, sẽ đè lên cài đặt thật).
 2. Tải file `.env.production` vào cùng thư mục.
 3. Mở **Setup Node.js App**, bấm **Create Application**:
    - Node.js version: 22 trở lên nếu có, thấp nhất là 20.9.

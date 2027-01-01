@@ -4,6 +4,15 @@ Web bán hàng của Trà Mộc Tâm, viết bằng Next.js. Sản phẩm, đơn
 
 ## Chạy trên máy
 
+**Máy Windows:** cài [Node.js](https://nodejs.org) bản LTS, tải mã về, giải nén, rồi bấm đúp:
+
+- `chay-thu.bat`: chạy web. Lần đầu sẽ hỏi tên miền API, tự cài thư viện, rồi mở http://localhost:3000. Đóng cửa sổ đen là tắt web.
+- `cai-dat.bat`: mở file cài đặt (`.env.local`) để sửa tên miền API, thông tin người bán, link Zalo. Lưu xong thì tắt web và chạy lại.
+
+Muốn đặt hàng thử: ở trang quản trị, **Bán lẻ, Cài đặt cửa hàng, Website bán hàng**, điền `http://localhost:3000`. Khi web lên mạng thì đổi thành tên miền thật. Đơn đặt thử là đơn thật trên máy chủ API, thử xong thì hủy.
+
+**Gõ lệnh** (mọi máy):
+
 Cần Node.js 20.9 trở lên.
 
 ```

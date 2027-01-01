@@ -34,6 +34,7 @@ const otherHost =
     : null;
 
 const config: NextConfig = {
+  agentRules: false,
   poweredByHeader: false,
   trailingSlash: false,
   images: {
