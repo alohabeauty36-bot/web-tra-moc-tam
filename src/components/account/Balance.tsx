@@ -1,16 +1,12 @@
 "use client";
 
-import { useLoad } from "@/hooks/useLoad";
-import { getPoints } from "@/lib/api/client";
 import { session } from "@/lib/store/session";
 import { money, number } from "@/lib/utils/format";
 import type { Points } from "@/types/store";
 
-/** Khung xanh đầu trang: tên, điểm và hạng. */
-export function Balance({ points: given }: { points?: Points }) {
+/** Khung xanh đầu trang: tên, điểm và hạng. failed: chưa hỏi được điểm thì ẩn số điểm. */
+export function Balance({ points, failed }: { points?: Points; failed?: boolean }) {
   const me = session.use();
-  const load = useLoad(given || !me ? "" : "diem", getPoints);
-  const points = given ?? load.data;
   const tier = points?.tier;
   const now = tier?.levels.find((l) => l.name === tier.current);
   const next = tier?.levels.find((l) => l.from > tier.spent);
@@ -28,9 +24,9 @@ export function Balance({ points: given }: { points?: Points }) {
         <h1 id="chao" className="text-[26px] leading-[34px] font-bold break-words">
           Chào {me?.name || "bạn"}
         </h1>
-        <p className="text-white min-h-[22px]">{about}</p>
+        <p className="min-h-[22px] text-white">{about}</p>
       </div>
-      {!load.error && (
+      {!failed && (
         <p className="flex items-baseline gap-2.5">
           <b className="text-yellow text-[56px] leading-[1.15] font-bold tracking-[-0.01em]">
             {points ? number(points.points) : "…"}
@@ -46,7 +42,7 @@ export function Balance({ points: given }: { points?: Points }) {
               style={{ width: `${Math.min(100, (tier.spent / next.from) * 100)}%` }}
             />
           </div>
-          <p className="text-white text-[15px]">
+          <p className="text-[15px] text-white">
             Đã mua {money(tier.spent)}. Mua thêm {money(next.from - tier.spent)} để lên hạng {next.name}.
           </p>
         </div>

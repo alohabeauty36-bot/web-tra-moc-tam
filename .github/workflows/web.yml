@@ -1,0 +1,49 @@
+name: Website
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kiem-tra:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      # Chưa khai địa chỉ thật thì dùng địa chỉ giả, chỉ để biết mã dựng được
+      NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://tra-moc-tam.test' }}
+      NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL || 'https://api.tra-moc-tam.test/v1' }}
+      NEXT_PUBLIC_SELLER_NAME: ${{ vars.NEXT_PUBLIC_SELLER_NAME }}
+      NEXT_PUBLIC_SELLER_ADDRESS: ${{ vars.NEXT_PUBLIC_SELLER_ADDRESS }}
+      NEXT_PUBLIC_SELLER_TAX_ID: ${{ vars.NEXT_PUBLIC_SELLER_TAX_ID }}
+      NEXT_PUBLIC_SELLER_EMAIL: ${{ vars.NEXT_PUBLIC_SELLER_EMAIL }}
+      NEXT_PUBLIC_ZALO_URL: ${{ vars.NEXT_PUBLIC_ZALO_URL }}
+      NEXT_PUBLIC_ZALO_LINK: ${{ vars.NEXT_PUBLIC_ZALO_LINK }}
+      NEXT_PUBLIC_NOINDEX: ${{ vars.NEXT_PUBLIC_NOINDEX }}
+      IMAGE_HOSTS: ${{ vars.IMAGE_HOSTS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      # Bản dựng sẵn cho hosting ít bộ nhớ. Địa chỉ web nằm trong bản dựng nên chỉ đóng gói khi đã khai địa chỉ thật.
+      - if: github.event_name != 'pull_request' && vars.NEXT_PUBLIC_SITE_URL && vars.NEXT_PUBLIC_API_URL
+        run: |
+          rm -rf .next/cache
+          env | grep -E '^(NEXT_PUBLIC_|IMAGE_HOSTS=)' > .env.production
+          zip -qr web-dung-san.zip .next public server.js next.config.ts package.json package-lock.json .env.production
+      - if: github.event_name != 'pull_request' && vars.NEXT_PUBLIC_SITE_URL && vars.NEXT_PUBLIC_API_URL
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-dung-san
+          path: web-dung-san.zip

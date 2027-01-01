@@ -40,7 +40,11 @@ Cần Node.js từ 20.9, nên dùng bản LTS mới nhất. Dựng web cần kho
 5. Quay lại bấm **Start App**.
 6. Bật SSL cho tên miền (mục **SSL/TLS Status**, Run AutoSSL) và bật **Force HTTPS Redirect** ở mục Domains.
 
-**Lệnh build bị tắt giữa chừng** ("Killed", "out of memory") là hosting ít bộ nhớ. Khi đó dựng trên máy tính của bạn, với đúng file `.env.production` đó: `npm ci`, `npm run build`, rồi tải thêm thư mục `.next` lên hosting (bỏ `.next/cache`) và bấm **Restart**. Trên hosting chỉ còn phải chạy `npm ci --omit=dev`.
+**Lệnh build bị tắt giữa chừng** ("Killed", "out of memory") là hosting ít bộ nhớ. Khi đó để GitHub dựng giúp:
+
+1. Trong kho GitHub, mở **Settings, Secrets and variables, Actions**, tab **Variables**, thêm `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_API_URL` và các dòng khác bạn đã điền trong `.env.production`.
+2. Mở tab **Actions**, chọn **Website**, bấm **Run workflow**. Khoảng vài phút sau, mở lượt chạy đó và tải file `web-dung-san`.
+3. Giải nén lên thư mục web trên hosting, chạy `npm ci --omit=dev`, rồi bấm **Restart**. Không cần chạy `npm run build`.
 
 Hosting khác không phải cPanel: lệnh cài `npm ci`, lệnh dựng `npm run build`, lệnh chạy `npm start`. Web nghe ở `0.0.0.0` và cổng trong biến `PORT`, không có thì 3000.
 

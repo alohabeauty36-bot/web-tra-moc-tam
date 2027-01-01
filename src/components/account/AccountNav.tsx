@@ -1,15 +1,18 @@
 "use client";
 
-import { Gift, Heart, MessageSquareText, ReceiptText, Ticket, Truck, Users } from "lucide-react";
+import { Disc3, Gift, Heart, MessageSquareText, ReceiptText, Ticket, Truck, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { getCoupons, getOrders, getSpins } from "@/lib/api/client";
 import { favorites } from "@/lib/store/choices";
+import { session, useSummary } from "@/lib/store/session";
 
 const PAGES = [
   { href: "/tai-khoan", name: "Đơn mua", Icon: ReceiptText },
   { href: "/tai-khoan/diem", name: "Điểm và quà tặng", Icon: Gift },
   { href: "/tai-khoan/ma-giam-gia", name: "Mã giảm giá", Icon: Ticket },
+  { href: "/tai-khoan/vong-quay", name: "Vòng quay", Icon: Disc3 },
   { href: "/tai-khoan/yeu-thich", name: "Yêu thích", Icon: Heart },
   { href: "/tai-khoan/danh-gia", name: "Đánh giá của bạn", Icon: MessageSquareText },
   { href: "/tai-khoan/dia-chi", name: "Địa chỉ nhận hàng", Icon: Truck },
@@ -17,9 +20,22 @@ const PAGES = [
 ];
 
 /** Cột trái trên máy tính, hàng nút vuốt ngang trên điện thoại. */
-export function AccountNav() {
+export function AccountNav({ wheel }: { wheel: boolean }) {
   const path = usePathname();
   const loved = favorites.use().length;
+  const { orders, coupons, spins } = useSummary();
+  const counts: Record<string, number | undefined> = {
+    "/tai-khoan": orders,
+    "/tai-khoan/ma-giam-gia": coupons,
+    "/tai-khoan/vong-quay": spins,
+    "/tai-khoan/yeu-thich": loved,
+  };
+  const token = session.use()?.token;
+  useEffect(() => {
+    if (!token) return;
+    // Chỉ để hiện số đếm, hỏi không được thì thôi
+    for (const ask of [getOrders, getCoupons, ...(wheel ? [getSpins] : [])]) ask().catch(() => {});
+  }, [token, wheel]);
   const list = useRef<HTMLUListElement>(null);
   useEffect(() => {
     const on = list.current?.querySelector<HTMLElement>("[aria-current]");
@@ -34,7 +50,7 @@ export function AccountNav() {
         ref={list}
         className="relative flex gap-2 max-lg:overflow-x-auto max-lg:px-3 max-lg:py-1 md:max-lg:px-6 lg:flex-col lg:gap-1"
       >
-        {PAGES.map(({ href, name, Icon }) => {
+        {PAGES.filter((p) => wheel || !p.href.endsWith("vong-quay")).map(({ href, name, Icon }) => {
           const on = path === href;
           return (
             <li key={href} className="flex-none">
@@ -45,9 +61,7 @@ export function AccountNav() {
               >
                 <Icon aria-hidden size={22} className="max-lg:hidden" />
                 <span className="flex-1">{name}</span>
-                {href.endsWith("yeu-thich") && loved > 0 && (
-                  <b className="text-sm font-semibold max-lg:hidden">{loved}</b>
-                )}
+                {!!counts[href] && <b className="text-sm font-semibold max-lg:hidden">{counts[href]}</b>}
               </Link>
             </li>
           );
