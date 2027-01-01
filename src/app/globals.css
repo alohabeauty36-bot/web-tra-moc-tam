@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-lexend), system-ui, sans-serif;
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-green: #08803f;
+  --color-green-dark: #06693a;
+  --color-green-ink: #05602f;
+  --color-green-soft: #dff3e6;
+  --color-forest: #06482a;
+  --color-forest-ink: #cfe6d8;
+  --color-sale: #d63204;
+  --color-sale-ink: #b92b03;
+  --color-sale-soft: #fff0eb;
+  --color-yellow: #ffdf3d;
+  --color-cream: #fff0c2;
+  --color-ink: #14201a;
+  --color-muted: #56635b;
+  --color-line: #dce3dd;
+  --color-field: #b9c4bc;
+  --color-photo: #f1f6f2;
+  --color-page: #e6f1ea;
+  --color-amber: #8a5a00;
+  --color-star: #e8a400;
+  --radius-card: 12px;
+  --radius-btn: 10px;
+  --shadow-card: 0 1px 2px rgb(23 33 28 / 0.05), 0 6px 18px rgb(23 33 28 / 0.05);
+  --breakpoint-sm: 30rem;
+  --animate-menu: menu 0.2s ease-out;
+  @keyframes menu {
+    from {
+      transform: translateX(100%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 16px;
+  }
+  body {
+    @apply bg-page text-ink font-sans text-[15px] leading-[22px] md:text-base md:leading-[25px];
+    min-height: 100dvh;
+  }
+  button,
+  select,
+  label[for],
+  summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #fff;
+  }
+  ::selection {
+    background: var(--color-yellow);
+    color: var(--color-ink);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1360px] px-3 md:px-6;
+  }
+  .card {
+    @apply rounded-card shadow-card bg-white p-[18px] md:p-6;
+  }
+  .btn {
+    @apply rounded-card inline-flex min-h-[50px] items-center justify-center gap-2 px-6 text-base font-semibold whitespace-nowrap transition-colors disabled:opacity-55;
+  }
+  .btn-main {
+    @apply bg-green hover:bg-green-dark active:bg-forest text-white;
+  }
+  .btn-line {
+    @apply border-green text-green hover:bg-green-soft active:bg-green-soft border-[1.5px] bg-white;
+  }
+  .btn-sale {
+    @apply border-sale text-sale hover:bg-sale-soft border-[1.5px] bg-white;
+  }
+  .btn-sm {
+    @apply min-h-[46px] px-[18px];
+  }
+  .field {
+    @apply border-field text-ink focus-visible:border-green aria-invalid:border-sale rounded-card min-h-[50px] w-full border-[1.5px] bg-white px-[14px] text-base disabled:opacity-60;
+  }
+  .chip {
+    @apply rounded-btn text-ink hover:bg-green-soft inline-flex min-h-11 flex-none items-center bg-white px-[18px] text-[15px] font-medium transition-colors;
+  }
+  .chip-on {
+    @apply bg-green hover:bg-green text-white;
+  }
+  .title {
+    @apply text-[28px] leading-[1.2] font-bold tracking-[-0.01em] lg:text-[44px] lg:leading-[1.15];
+  }
+  .heading {
+    @apply text-[21px] leading-[1.25] font-bold tracking-[-0.01em] lg:text-[28px];
+  }
+  .card-title {
+    @apply text-xl leading-7 font-bold;
+  }
+  .link {
+    @apply text-green-ink hover:text-green underline underline-offset-2;
+  }
+  .icon-btn {
+    @apply flex size-11 flex-none items-center justify-center rounded-full transition-colors;
+  }
+  /* Thanh nút dính đáy màn hình điện thoại */
+  .bar {
+    @apply fixed inset-x-0 bottom-0 z-30 flex bg-white px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] shadow-[0_-1px_0_var(--color-line),0_-6px_20px_rgb(23_33_28/0.08)] lg:hidden;
+  }
+  @media (width < 64rem) {
+    body:has(.bar) {
+      @apply bg-forest pb-20;
+    }
+  }
+  .skeleton {
+    @apply bg-line rounded-card animate-pulse;
+  }
+}

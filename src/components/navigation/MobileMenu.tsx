@@ -1,0 +1,119 @@
+"use client";
+
+import { Gift, Menu as MenuIcon, MessageCircle, Newspaper, ReceiptText, Ticket, User, X } from "lucide-react";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { Photo } from "@/components/ui/Photo";
+import type { Menu } from "@/lib/store/menu";
+import { session } from "@/lib/store/session";
+
+/** Menu ba gạch trên điện thoại, trượt ra từ bên phải. */
+export function MobileMenu({ menu, zalo }: { menu: Menu; zalo: string }) {
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+  return (
+    <>
+      <button
+        type="button"
+        aria-label="Mở menu"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        onClick={() => setOpen(true)}
+        className="icon-btn -mr-1 text-white"
+      >
+        <MenuIcon aria-hidden size={26} />
+      </button>
+      {open && <Drawer menu={menu} zalo={zalo} onClose={close} />}
+    </>
+  );
+}
+
+function Drawer({ menu, zalo, onClose }: { menu: Menu; zalo: string; onClose: () => void }) {
+  const box = useRef<HTMLDialogElement>(null);
+  const me = session.use();
+  useEffect(() => {
+    const dialog = box.current;
+    dialog?.showModal();
+    return () => dialog?.close();
+  }, []);
+  // Bấm ra ngoài hoặc bấm vào một link bên trong thì đóng
+  const onClick = (e: React.MouseEvent) =>
+    (e.target === box.current || (e.target as Element).closest("a")) && onClose();
+  const row = "flex min-h-12 items-center gap-3.5 px-1.5 text-base font-medium";
+  return (
+    <dialog
+      ref={box}
+      aria-label="Menu"
+      onCancel={onClose}
+      onClick={onClick}
+      className="text-ink animate-menu mr-0 ml-auto h-dvh max-h-none w-[318px] max-w-[88vw] bg-white backdrop:bg-[rgb(6_30_18/0.6)]"
+    >
+      <nav aria-label="Menu" className="min-h-full">
+        <div className="bg-green flex items-center gap-2 py-2.5 pr-2 pl-[18px] text-white">
+          <Link
+            href={me ? "/tai-khoan" : "/dang-nhap"}
+            className="flex min-h-12 flex-1 items-center gap-3 text-[17px] font-semibold"
+          >
+            <User aria-hidden size={24} />
+            <span className="truncate">{me ? me.name || "Tài khoản" : "Đăng nhập"}</span>
+          </Link>
+          <button type="button" aria-label="Đóng menu" onClick={onClose} className="icon-btn size-12">
+            <X aria-hidden size={26} />
+          </button>
+        </div>
+        <ul className="flex flex-col px-2 pt-2.5 pb-1.5">
+          {menu.categories.map((c) => (
+            <li key={c.path}>
+              <Link
+                href={c.path}
+                className="hover:bg-photo rounded-btn flex min-h-[52px] items-center gap-3 px-3 text-base font-medium"
+              >
+                <span className="bg-photo relative size-[42px] overflow-hidden rounded-lg">
+                  <Photo src={c.image} alt="" sizes="42px" className="object-cover object-[50%_60%]" />
+                </span>
+                <span className="flex-1">{c.name}</span>
+                <span className="text-muted text-sm">{c.count}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <ul className="border-line mx-3 flex flex-col border-t px-1 py-1.5">
+          {menu.hasSale && (
+            <li>
+              <Link href="/giam-gia" className={`${row} text-sale`}>
+                <Ticket aria-hidden size={22} />
+                Đang giảm giá
+              </Link>
+            </li>
+          )}
+          <li>
+            <Link href="/don-hang" className={row}>
+              <ReceiptText aria-hidden size={22} />
+              Tra đơn hàng
+            </Link>
+          </li>
+          <li>
+            <Link href="/tai-khoan/diem" className={row}>
+              <Gift aria-hidden size={22} />
+              Điểm và quà tặng
+            </Link>
+          </li>
+          <li>
+            <Link href="/tin-tuc" className={row}>
+              <Newspaper aria-hidden size={22} />
+              Tin tức
+            </Link>
+          </li>
+          {zalo && (
+            <li>
+              <a href={zalo} target="_blank" rel="noopener" className={row}>
+                <MessageCircle aria-hidden size={22} />
+                Nhắn Zalo cho cửa hàng
+              </a>
+            </li>
+          )}
+        </ul>
+      </nav>
+    </dialog>
+  );
+}

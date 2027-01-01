@@ -1,0 +1,23 @@
+# Chép vào /etc/systemd/system/tra-moc-tam.service
+# Máy chủ tự chạy web khi khởi động lại, và tự bật lại nếu web bị tắt đột ngột.
+[Unit]
+Description=Website Tra Moc Tam
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=web
+WorkingDirectory=/srv/web-tra-moc-tam
+Environment=NODE_ENV=production
+# Chỉ Nginx trên cùng máy gọi được cổng 3000
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000
+Restart=always
+RestartSec=3
+TimeoutStopSec=15
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

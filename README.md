@@ -1,1 +1,59 @@
-# web-tra-moc-tam
+# Website Trà Mộc Tâm
+
+Web bán hàng của Trà Mộc Tâm, viết bằng Next.js. Sản phẩm, đơn hàng, khách, điểm, mã giảm giá, tin tức đều lấy từ máy chủ App Shoppe (repo `api_products`) và sửa ở trang quản trị. Web không có database riêng.
+
+## Chạy trên máy
+
+Cần Node.js 20.9 trở lên.
+
+```
+npm ci
+cp .env.example .env.local     # sửa hai dòng bắt buộc
+npm run dev                    # mở http://localhost:3000
+```
+
+| Lệnh                                | Việc                                          |
+| ----------------------------------- | --------------------------------------------- |
+| `npm run build` rồi `npm start`     | Bản chạy thật                                 |
+| `npm test`                          | Kiểm thử cách tính tiền, lọc, địa chỉ, ô nhập |
+| `npm run typecheck`, `npm run lint` | Kiểm tra mã                                   |
+| `npm run format`                    | Xếp lại mã cho thẳng hàng                     |
+
+Đưa lên hosting, VPS hoặc Vercel: [docs/DUA-LEN-MANG.md](docs/DUA-LEN-MANG.md).
+
+## Các trang
+
+| Địa chỉ                                       | Trang                                                                         | Google |
+| --------------------------------------------- | ----------------------------------------------------------------------------- | ------ |
+| `/`                                           | Trang chủ                                                                     | Có     |
+| `/san-pham`, `/danh-muc/…`, `/giam-gia`       | Danh sách, có lọc, sắp xếp, trang 2 trở đi ở `/trang/2`                       | Có     |
+| `/san-pham/…`                                 | Chi tiết sản phẩm                                                             | Có     |
+| `/tin-tuc`, `/tin-tuc/…`, `/tin-tuc/chu-de/…` | Tin tức                                                                       | Có     |
+| `/chinh-sach/…`                               | Năm trang chính sách                                                          | Có     |
+| `/tim-kiem`                                   | Tìm kiếm                                                                      | Không  |
+| `/gio-hang`                                   | Giỏ hàng và đặt hàng, không cần tài khoản                                     | Không  |
+| `/don-hang`, `/don-hang/…`                    | Tra đơn, xem đơn, chuyển khoản, hủy đơn                                       | Không  |
+| `/dang-nhap`, `/tai-khoan/…`                  | Đăng nhập Google; đơn mua, điểm, mã, yêu thích, đánh giá, địa chỉ, giới thiệu | Không  |
+
+## Chỗ cần biết
+
+- **Nội dung công khai** do máy chủ web dựng sẵn thành HTML và làm mới mỗi phút (`src/lib/api/server.ts`). Máy chủ App Shoppe tạm hỏng thì web vẫn giữ bản cũ.
+- **Đơn hàng, tài khoản** do trình duyệt của khách hỏi thẳng máy chủ App Shoppe (`src/lib/api/client.ts`), máy chủ web không thấy thông tin khách.
+- **Giỏ hàng, yêu thích, địa chỉ, phiên đăng nhập** nằm trong bộ nhớ trình duyệt của khách (`src/lib/store/`).
+- **Chính sách**: `src/config/policies.ts`, cùng nội dung với Mini App. Đổi cách bán thì sửa cả hai.
+- **Danh sách tỉnh thành, xã phường**: `src/config/dia-gioi.json`, chép từ repo `zalo-app-mini`.
+- **Đăng nhập Google** dùng nút do Google vẽ. Client ID điền ở trang quản trị, không điền trong mã.
+- Font Lexend, giấy phép ở `src/fonts/OFL.txt`.
+
+## Cấu trúc mã
+
+```
+src/app/          các trang, sitemap, robots
+src/components/   layout, navigation, sections, cards, product, order, account, forms, seo, ui
+src/hooks/        tải dữ liệu, giỏ hàng, đặt hàng
+src/lib/          api, store (giỏ, phiên, tính tiền), seo, utils, validations
+src/config/       thông tin web, chính sách, địa giới
+tests/            kiểm thử
+deploy/           Nginx, dịch vụ systemd, script cập nhật
+server.js         file khởi động cho hosting cPanel
+```

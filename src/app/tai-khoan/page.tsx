@@ -1,0 +1,12 @@
+import { MyOrders } from "@/components/account/MyOrders";
+import { pageMeta } from "@/lib/seo/metadata";
+
+export const metadata = pageMeta({
+  title: "Tài khoản",
+  description: "Đơn mua và điểm của bạn.",
+  path: "/tai-khoan",
+  index: false,
+});
+
+const Page = () => <MyOrders />;
+export default Page;
