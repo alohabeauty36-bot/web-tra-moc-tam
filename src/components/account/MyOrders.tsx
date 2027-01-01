@@ -6,13 +6,14 @@ import { Loading, Notice } from "@/components/ui/Notice";
 import { toast } from "@/components/ui/Toast";
 import { SITE } from "@/config/site";
 import { useLoad } from "@/hooks/useLoad";
-import { getOrders } from "@/lib/api/client";
+import { getOrders, getPoints } from "@/lib/api/client";
 import { messageOf } from "@/lib/api/error";
 import type { OrderPage, OrderStatus } from "@/types/store";
 import { Balance } from "./Balance";
 import { LinkZalo } from "./LinkZalo";
 import { LoadError, MembersOnly } from "./MembersOnly";
 import { OrderCard } from "./OrderCard";
+import { RewardList } from "./RewardList";
 
 type Filter = { name: string; statuses: OrderStatus[] };
 const ALL: Filter = { name: "Tất cả", statuses: [] };
@@ -48,6 +49,7 @@ function Orders() {
   const [filter, setFilter] = useState<Filter>(ALL);
   const [turn, setTurn] = useState(0); // tăng sau khi nối Zalo để tải lại cả điểm
   const [more, setMore] = useState(false);
+  const points = useLoad(`diem:${turn}`, getPoints);
   const statuses = filter.statuses.join(",");
   const { data, error, loading, reload, setData } = useLoad(`don:${turn}:${statuses}`, () => getOrders(1, statuses));
   // Giữ số đếm cũ khi đang đổi bộ lọc để hàng nút không nhảy
@@ -67,7 +69,7 @@ function Orders() {
   };
   return (
     <>
-      <Balance key={turn} />
+      <Balance points={points.data} failed={!!points.error} />
       {SITE.zaloLink && <LinkZalo onDone={() => setTurn((n) => n + 1)} />}
       <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2.5">
         <h2 className="heading lg:text-[30px]">Đơn mua</h2>
@@ -113,6 +115,12 @@ function Orders() {
             </Link>
           }
         />
+      )}
+      {!!points.data?.rewards.length && (
+        <>
+          <h2 className="heading mt-1 lg:text-[30px]">Đổi quà</h2>
+          <RewardList points={points.data} />
+        </>
       )}
     </>
   );

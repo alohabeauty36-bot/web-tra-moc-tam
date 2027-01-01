@@ -11,8 +11,11 @@ export type Store = {
   first_order?: { discount: number; min_goods: number } | null;
   referral?: { points: number; min_goods: number } | null;
   offers?: boolean;
+  wheel?: Wheel | null;
   point_spend?: number;
 };
+/** Vòng quay. rate: phần trăm trúng, cộng lại bằng 100. days: số ngày dùng mã. */
+export type Wheel = { prizes: { discount: number; min_goods: number; rate: number }[]; days: number };
 export type Category = { id: number; name: string };
 export type Variant = {
   id: number;
@@ -129,6 +132,9 @@ export type Order = {
   cancel_reason?: string;
   can_cancel?: boolean;
   bank: { bank: string; account_no: string; account_name: string; content: string; qr: string } | null;
+  /** Mã tặng cho đơn sau và còn lượt quay hay không, chỉ có khi xem đơn bằng tài khoản. */
+  thanks?: Coupon | null;
+  spin?: boolean;
   /** Chỉ có khi vừa đặt không tài khoản: dùng để đưa đơn vào tài khoản sau. */
   claim?: string;
 };

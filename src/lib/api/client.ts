@@ -1,5 +1,5 @@
 import { SITE } from "@/config/site";
-import { session } from "@/lib/store/session";
+import { keepSummary, session } from "@/lib/store/session";
 import type {
   CancelReason,
   Coupon,
@@ -54,7 +54,11 @@ export const getStore = () => call<Store>("GET", "/store");
 export const getProduct = (id: string) => call<ProductDetail>("GET", `/store/products/${encodeURIComponent(id)}`);
 export const getReviews = (id: string, page: number) =>
   call<ReviewPage>("GET", `/store/products/${encodeURIComponent(id)}/reviews?page=${page}`);
-export const getCoupons = () => maybeMine<{ items: Coupon[] }>("/store/coupons").then((r) => r.items);
+export const getCoupons = () =>
+  maybeMine<{ items: Coupon[] }>("/store/coupons").then(({ items }) => {
+    keepSummary({ coupons: items.length });
+    return items;
+  });
 export const getCoupon = (code: string) => maybeMine<Coupon>(`/store/coupons/${encodeURIComponent(code)}`);
 
 export const getGoogleClient = () =>
@@ -74,11 +78,25 @@ export const cancelGuestOrder = (code: string, phone: string, reason: CancelReas
   call<Order>("POST", "/store/web/cancel", { data: { code, phone, reason } });
 
 export const getOrders = (page = 1, status = "") =>
-  mine<OrderPage>("GET", `/store/orders?page=${page}${status && `&status=${status}`}`);
+  mine<OrderPage>("GET", `/store/orders?page=${page}${status && `&status=${status}`}`).then((r) => {
+    if (r.counts) keepSummary({ orders: Object.values(r.counts).reduce((a, b) => a + b, 0) });
+    return r;
+  });
 export const getOrder = (code: string) => mine<Order>("GET", `/store/orders/${encodeURIComponent(code)}`);
 export const cancelOrder = (code: string, reason: CancelReason) =>
   mine<Order>("POST", `/store/orders/${encodeURIComponent(code)}/cancel`, { reason });
-export const getPoints = () => mine<Points>("GET", "/store/points");
+export const getPoints = () =>
+  mine<Points>("GET", "/store/points").then((r) => {
+    keepSummary({ points: r.points });
+    return r;
+  });
+/** Mã các đơn còn lượt quay. */
+export const getSpins = () =>
+  mine<{ orders: string[] }>("GET", "/store/wheel").then(({ orders }) => {
+    keepSummary({ spins: orders.length });
+    return orders;
+  });
+export const spin = (code: string) => mine<Coupon>("POST", `/store/orders/${encodeURIComponent(code)}/spin`);
 export const getReferral = () => mine<Referral>("GET", "/store/referral");
 export const getMyReviews = () => mine<{ items: MyReviewItem[] }>("GET", "/store/reviews").then((r) => r.items);
 export const sendReview = (review: { product_id: string; stars: number; comment: string; hide_name: boolean }) =>

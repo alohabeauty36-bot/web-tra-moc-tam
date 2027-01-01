@@ -3,19 +3,31 @@
 import { ChevronLeft, ShoppingBag, User } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { getPoints } from "@/lib/api/client";
 import { cart, countOf, goodsOf } from "@/lib/store/cart";
-import { session } from "@/lib/store/session";
+import { session, useSummary } from "@/lib/store/session";
 import { money, number } from "@/lib/utils/format";
 
 const useAccount = () => {
   const me = session.use();
+  const { points } = useSummary();
   return me
-    ? { href: "/tai-khoan", text: me.name.split(" ").slice(-2).join(" ") || "Tài khoản", label: "Tài khoản của bạn" }
-    : { href: "/dang-nhap", text: "Đăng nhập", label: "Đăng nhập" };
+    ? {
+        href: "/tai-khoan",
+        text: me.name.split(" ").slice(-2).join(" ") || "Tài khoản",
+        points,
+        label: "Tài khoản của bạn",
+      }
+    : { href: "/dang-nhap", text: "Đăng nhập", points: undefined, label: "Đăng nhập" };
 };
 
 export function AccountLink({ small }: { small?: boolean }) {
-  const { href, text, label } = useAccount();
+  const { href, text, label, points } = useAccount();
+  const token = session.use()?.token;
+  useEffect(() => {
+    if (token && !small) getPoints().catch(() => {}); // mỗi lần mở web hỏi lại một lần, không được thì giữ số cũ
+  }, [token, small]);
   return small ? (
     <Link href={href} aria-label={label} className="icon-btn hover:bg-green-dark text-white">
       <User aria-hidden size={24} />
@@ -24,6 +36,7 @@ export function AccountLink({ small }: { small?: boolean }) {
     <Link href={href} className="flex min-h-11 items-center gap-2 font-medium text-white hover:underline">
       <User aria-hidden size={22} />
       <span className="max-w-32 truncate">{text}</span>
+      {points !== undefined && <span className="-ml-2 whitespace-nowrap">, {number(points)} điểm</span>}
     </Link>
   );
 }

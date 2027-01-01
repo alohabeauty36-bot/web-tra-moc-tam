@@ -3,7 +3,8 @@
 import { Check, MessageCircle, X } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { CouponTicket } from "@/components/account/CouponTicket";
 import { Loading, Notice } from "@/components/ui/Notice";
 import { Photo } from "@/components/ui/Photo";
 import { toast } from "@/components/ui/Toast";
@@ -30,17 +31,32 @@ export function OrderView({ code, zalo }: { code: string; zalo: string }) {
   const me = session.use();
   const mine = guestOrders.use().find((o) => o.code === code);
   const phone = mine?.phone;
-  /** Đơn đặt không tài khoản thì tra bằng số điện thoại lưu trên máy, không có thì hỏi bằng tài khoản. */
-  const load = (): Promise<Order> => (phone ? findOrder(code, phone) : getOrder(code));
+  /** Hỏi bằng tài khoản trước để có lượt quay, mã tặng. Không phải đơn của tài khoản thì dùng số điện thoại lưu trên máy. */
+  const byOwner = (mine: () => Promise<Order>, guest: (phone: string) => Promise<Order>) => {
+    if (!me) return guest(phone ?? "");
+    return mine().catch((e: unknown) => {
+      if (phone && e instanceof ApiError && (e.status === 404 || e.code === "TOKEN_INVALID")) return guest(phone);
+      throw e;
+    });
+  };
+  const load = () =>
+    byOwner(
+      () => getOrder(code),
+      (p) => findOrder(code, p),
+    );
   const {
     data: order,
     error,
     loading,
     reload,
     setData,
-  } = useLoad(ready && (phone || me) ? `don:${code}:${phone ?? "toi"}` : "", load);
+  } = useLoad(ready && (phone || me) ? `don:${code}:${phone ?? ""}:${me?.token ?? ""}` : "", load);
   const [canceling, setCanceling] = useState(false);
 
+  const latest = useRef(load);
+  useEffect(() => {
+    latest.current = load;
+  });
   const waitingMoney = !!order?.bank;
   useEffect(() => {
     if (!waitingMoney) return;
@@ -48,10 +64,10 @@ export function OrderView({ code, zalo }: { code: string; zalo: string }) {
     const timer = setInterval(() => {
       if (document.hidden) return;
       if (++times > POLL_TIMES) return clearInterval(timer);
-      (phone ? findOrder(code, phone) : getOrder(code)).then(setData, () => {});
+      latest.current().then(setData, () => {});
     }, POLL);
     return () => clearInterval(timer);
-  }, [waitingMoney, code, phone, setData]);
+  }, [waitingMoney, setData]);
 
   const title = <h1 className="title lg:text-[40px]">Đơn {code}</h1>;
   const lookup = (
@@ -172,6 +188,29 @@ export function OrderView({ code, zalo }: { code: string; zalo: string }) {
               </Link>
             </section>
           )}
+          {order.spin && (
+            <section
+              aria-labelledby="quay"
+              className="bg-cream rounded-card flex flex-col gap-3 px-5 py-[22px] lg:px-6"
+            >
+              <h2 id="quay" className="text-lg font-bold">
+                Đơn này được quay một lượt
+              </h2>
+              <p>Lượt nào cũng trúng mã giảm giá cho đơn sau.</p>
+              <Link href="/tai-khoan/vong-quay" className="btn btn-main self-start">
+                Quay ngay
+              </Link>
+            </section>
+          )}
+          {order.thanks && (
+            <section
+              aria-label="Quà cảm ơn"
+              className="bg-cream rounded-card flex flex-col gap-3 px-5 py-[22px] lg:px-6"
+            >
+              <p>Cảm ơn bạn đã mua hàng. Đây là mã cho đơn sau:</p>
+              <CouponTicket coupon={order.thanks} />
+            </section>
+          )}
           <section aria-labelledby="nhan" className="card">
             <h2 id="nhan" className="card-title mb-3">
               Người nhận
@@ -235,7 +274,12 @@ export function OrderView({ code, zalo }: { code: string; zalo: string }) {
       {canceling && (
         <CancelDialog
           paid={order.payment === "paid"}
-          cancel={(reason) => (phone ? cancelGuestOrder(code, phone, reason) : cancelOrder(code, reason))}
+          cancel={(reason) =>
+            byOwner(
+              () => cancelOrder(code, reason),
+              (p) => cancelGuestOrder(code, p, reason),
+            )
+          }
           onClose={() => setCanceling(false)}
           onDone={(next) => {
             setCanceling(false);

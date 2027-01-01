@@ -23,17 +23,17 @@ npm run dev                    # mở http://localhost:3000
 
 ## Các trang
 
-| Địa chỉ                                       | Trang                                                                         | Google |
-| --------------------------------------------- | ----------------------------------------------------------------------------- | ------ |
-| `/`                                           | Trang chủ                                                                     | Có     |
-| `/san-pham`, `/danh-muc/…`, `/giam-gia`       | Danh sách, có lọc, sắp xếp, trang 2 trở đi ở `/trang/2`                       | Có     |
-| `/san-pham/…`                                 | Chi tiết sản phẩm                                                             | Có     |
-| `/tin-tuc`, `/tin-tuc/…`, `/tin-tuc/chu-de/…` | Tin tức                                                                       | Có     |
-| `/chinh-sach/…`                               | Năm trang chính sách                                                          | Có     |
-| `/tim-kiem`                                   | Tìm kiếm                                                                      | Không  |
-| `/gio-hang`                                   | Giỏ hàng và đặt hàng, không cần tài khoản                                     | Không  |
-| `/don-hang`, `/don-hang/…`                    | Tra đơn, xem đơn, chuyển khoản, hủy đơn                                       | Không  |
-| `/dang-nhap`, `/tai-khoan/…`                  | Đăng nhập Google; đơn mua, điểm, mã, yêu thích, đánh giá, địa chỉ, giới thiệu | Không  |
+| Địa chỉ                                       | Trang                                                                                    | Google |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------- | ------ |
+| `/`                                           | Trang chủ                                                                                | Có     |
+| `/san-pham`, `/danh-muc/…`, `/giam-gia`       | Danh sách, có lọc, sắp xếp, trang 2 trở đi ở `/trang/2`                                  | Có     |
+| `/san-pham/…`                                 | Chi tiết sản phẩm                                                                        | Có     |
+| `/tin-tuc`, `/tin-tuc/…`, `/tin-tuc/chu-de/…` | Tin tức                                                                                  | Có     |
+| `/chinh-sach/…`                               | Năm trang chính sách                                                                     | Có     |
+| `/tim-kiem`                                   | Tìm kiếm                                                                                 | Không  |
+| `/gio-hang`                                   | Giỏ hàng và đặt hàng, không cần tài khoản                                                | Không  |
+| `/don-hang`, `/don-hang/…`                    | Tra đơn, xem đơn, chuyển khoản, hủy đơn                                                  | Không  |
+| `/dang-nhap`, `/tai-khoan/…`                  | Đăng nhập Google; đơn mua, điểm, mã, vòng quay, yêu thích, đánh giá, địa chỉ, giới thiệu | Không  |
 
 ## Chỗ cần biết
 
@@ -43,6 +43,8 @@ npm run dev                    # mở http://localhost:3000
 - **Chính sách**: `src/config/policies.ts`, cùng nội dung với Mini App. Đổi cách bán thì sửa cả hai.
 - **Danh sách tỉnh thành, xã phường**: `src/config/dia-gioi.json`, chép từ repo `zalo-app-mini`.
 - **Đăng nhập Google** dùng nút do Google vẽ. Client ID điền ở trang quản trị, không điền trong mã.
+- **Vòng quay** (`/tai-khoan/vong-quay`) chỉ hiện khi bật ở trang quản trị. Kết quả do máy chủ App Shoppe rút, web chỉ vẽ vòng quay dừng đúng ô.
+- **GitHub tự kiểm tra** mỗi pull request và mỗi lần đổi nhánh `main` (`.github/workflows/web.yml`). Khai địa chỉ web và API ở Variables thì có thêm bản dựng sẵn để tải về.
 - Font Lexend, giấy phép ở `src/fonts/OFL.txt`.
 
 ## Cấu trúc mã
