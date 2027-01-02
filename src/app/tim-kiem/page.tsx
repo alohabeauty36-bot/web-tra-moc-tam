@@ -5,12 +5,13 @@ import { getCatalog } from "@/lib/api/server";
 import { pageMeta } from "@/lib/seo/metadata";
 
 export const revalidate = 60;
-export const metadata = pageMeta({
-  title: "Tìm sản phẩm",
-  description: "Kết quả tìm sản phẩm.",
-  path: "/tim-kiem",
-  index: false,
-});
+export const generateMetadata = () =>
+  pageMeta({
+    title: "Tìm sản phẩm",
+    description: "Kết quả tìm sản phẩm.",
+    path: "/tim-kiem",
+    index: false,
+  });
 
 export default async function SearchPage() {
   const catalog = await getCatalog();

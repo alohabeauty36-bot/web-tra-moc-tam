@@ -14,6 +14,7 @@ import type {
   Store,
   Topic,
 } from "@/types/store";
+import { siteOf } from "@/lib/store/site";
 import { ApiError, readJson } from "./error";
 
 /** Số giây giữ dữ liệu trước khi hỏi lại máy chủ. Giá và tồn kho được máy chủ xét lại lúc đặt hàng. */
@@ -50,6 +51,8 @@ async function load<T>(path: string, fallback: T, soft = false): Promise<T> {
 
 /** null: cửa hàng đang đóng. */
 export const getStore = cache(() => load<Store | null>("/store", null));
+/** Giao diện web đặt ở trang quản trị. */
+export const getSite = cache(async () => siteOf(await getStore()));
 export const getCategories = cache(
   async () => (await load<{ items: Category[] }>("/store/categories", { items: [] })).items,
 );

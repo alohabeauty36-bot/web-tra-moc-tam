@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { policies } from "@/config/policies";
 import { SITE } from "@/config/site";
-import { getCatalog, getCategories, getNews } from "@/lib/api/server";
+import { getCatalog, getCategories, getNews, getSite } from "@/lib/api/server";
+import { shows } from "@/lib/store/site";
 import { articlePath, categoryPath, productPath, topicPath, withSlash } from "@/lib/utils/urls";
 
 export const revalidate = 600;
@@ -11,7 +12,8 @@ export const revalidate = 600;
  * ghi ngày đoán thì Google sẽ bỏ qua cả cột này.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [categories, catalog, news] = await Promise.all([getCategories(), getCatalog(), getNews()]);
+  const [site, categories, catalog, all] = await Promise.all([getSite(), getCategories(), getCatalog(), getNews()]);
+  const news = shows(site, "news") ? all : { items: [], topics: [] };
   const latest = news.items
     .map((a) => a.updated_at ?? a.published_at)
     .sort()

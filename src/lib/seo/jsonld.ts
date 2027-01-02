@@ -1,7 +1,9 @@
 import { SITE } from "@/config/site";
 import { clip } from "@/lib/utils/format";
 import { articlePath, productPath, withSlash } from "@/lib/utils/urls";
-import type { Article, Product, ProductDetail, Store } from "@/types/store";
+import { shows } from "@/lib/store/site";
+import type { Site } from "@/types/site";
+import type { Article, Product, ProductDetail } from "@/types/store";
 
 /** Dữ liệu có cấu trúc cho Google. Chỉ ghi điều khách cũng thấy trên trang; thiếu thông tin thì bỏ trường đó, không điền đại. */
 const abs = (path: string) => (path.startsWith("http") ? path : SITE.url + withSlash(path));
@@ -9,29 +11,33 @@ const drop = <T extends object>(o: T) =>
   Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== "" && v !== null));
 const ORG = `${SITE.url}/#cua-hang`;
 
-export const organization = (store: Store | null) => {
-  const { name, address, taxId, email } = SITE.seller;
+export const organization = (site: Site) => {
+  const links = [site.facebook, site.tiktok, site.youtube].filter(Boolean);
   return drop({
     "@context": "https://schema.org",
-    "@type": address ? "Store" : "Organization",
+    "@type": site.seller_address ? "Store" : "Organization",
     "@id": ORG,
-    name: SITE.name,
-    legalName: name,
+    name: site.name,
+    legalName: site.seller_name,
     url: SITE.url,
-    logo: abs("/hinh/logo-vuong.png"),
-    image: abs(SITE.shareImage.url),
-    telephone: store?.phone,
-    email,
-    taxID: taxId,
-    address: address ? { "@type": "PostalAddress", streetAddress: address, addressCountry: "VN" } : undefined,
+    logo: site.logo || abs("/hinh/logo-vuong.png"),
+    image: site.share_image || abs("/hinh/chia-se.jpg"),
+    telephone: site.phone,
+    email: site.email,
+    taxID: site.seller_tax,
+    hasMap: site.seller_address ? site.map_url : undefined,
+    sameAs: links.length ? links : undefined,
+    address: site.seller_address
+      ? { "@type": "PostalAddress", streetAddress: site.seller_address, addressCountry: "VN" }
+      : undefined,
   });
 };
 
-export const website = () => ({
+export const website = (site: Site) => ({
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": `${SITE.url}/#web`,
-  name: SITE.name,
+  name: site.name,
   url: SITE.url,
   inLanguage: "vi",
   publisher: { "@id": ORG },
@@ -62,7 +68,7 @@ const offer = (p: { price: number; in_stock: boolean; sale_until?: string | null
     seller: { "@id": ORG },
   });
 
-export const product = (p: ProductDetail) => {
+export const product = (p: ProductDetail, site: Site) => {
   const url = abs(productPath(p.id));
   return drop({
     "@context": "https://schema.org",
@@ -75,9 +81,10 @@ export const product = (p: ProductDetail) => {
     category: p.product_line,
     brand: p.brand ? { "@type": "Brand", name: p.brand } : undefined,
     offers: p.variants?.length ? p.variants.map((v) => offer(v, url)) : offer({ ...p, name: undefined }, url),
-    aggregateRating: p.rating?.total
-      ? { "@type": "AggregateRating", ratingValue: p.rating.average, reviewCount: p.rating.total }
-      : undefined,
+    aggregateRating:
+      p.rating?.total && shows(site, "reviews")
+        ? { "@type": "AggregateRating", ratingValue: p.rating.average, reviewCount: p.rating.total }
+        : undefined,
   });
 };
 
@@ -92,7 +99,7 @@ export const itemList = (products: Product[]) => ({
   })),
 });
 
-export const article = (a: Article) =>
+export const article = (a: Article, site: Site) =>
   drop({
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -104,6 +111,6 @@ export const article = (a: Article) =>
     articleSection: a.topic_name,
     inLanguage: "vi",
     mainEntityOfPage: abs(articlePath(a)),
-    author: { "@id": ORG, "@type": "Organization", name: SITE.name, url: SITE.url },
-    publisher: { "@id": ORG, "@type": "Organization", name: SITE.name },
+    author: { "@id": ORG, "@type": "Organization", name: site.name, url: SITE.url },
+    publisher: { "@id": ORG, "@type": "Organization", name: site.name },
   });

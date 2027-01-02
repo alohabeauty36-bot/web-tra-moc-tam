@@ -16,7 +16,16 @@ import { CouponTicket } from "./CouponTicket";
 import { LoadError, MembersOnly } from "./MembersOnly";
 
 const SPIN_MS = 4200;
-const COLORS = ["#ffdf3d", "#08803f", "#fff0c2", "#d63204", "#dff3e6", "#14201a", "#ffd3c4", "#56635b"];
+const COLORS = [
+  "var(--color-yellow)",
+  "var(--color-green)",
+  "#fff0c2",
+  "#d63204",
+  "var(--color-green-soft)",
+  "#14201a",
+  "#ffd3c4",
+  "#56635b",
+];
 const colorOf = (i: number) => COLORS[i % COLORS.length];
 const isDark = (i: number) => i % 2 === 1;
 /** Ô nhỏ hơn số phần trăm này thì không đủ chỗ ghi chữ, khách xem ở bảng tỉ lệ. */

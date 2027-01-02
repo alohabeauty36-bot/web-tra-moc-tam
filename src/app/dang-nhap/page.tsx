@@ -6,12 +6,13 @@ import { getBestSellers, getCatalog } from "@/lib/api/server";
 import { pageMeta } from "@/lib/seo/metadata";
 
 export const revalidate = 60;
-export const metadata = pageMeta({
-  title: "Đăng nhập",
-  description: "Đăng nhập bằng Google để tích điểm và xem lại đơn.",
-  path: "/dang-nhap",
-  index: false,
-});
+export const generateMetadata = () =>
+  pageMeta({
+    title: "Đăng nhập",
+    description: "Đăng nhập bằng Google để tích điểm và xem lại đơn.",
+    path: "/dang-nhap",
+    index: false,
+  });
 
 export default async function LoginPage() {
   const [best, catalog] = await Promise.all([getBestSellers(), getCatalog()]);

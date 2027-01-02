@@ -3,12 +3,14 @@
 import { Gift, Menu as MenuIcon, MessageCircle, Newspaper, ReceiptText, Ticket, User, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { Show, useSite } from "@/components/layout/SiteProvider";
 import { Photo } from "@/components/ui/Photo";
+import { shows } from "@/lib/store/site";
 import type { Menu } from "@/lib/store/menu";
 import { session } from "@/lib/store/session";
 
 /** Menu ba gạch trên điện thoại, trượt ra từ bên phải. */
-export function MobileMenu({ menu, zalo }: { menu: Menu; zalo: string }) {
+export function MobileMenu({ menu }: { menu: Menu }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   return (
@@ -23,14 +25,16 @@ export function MobileMenu({ menu, zalo }: { menu: Menu; zalo: string }) {
       >
         <MenuIcon aria-hidden size={26} />
       </button>
-      {open && <Drawer menu={menu} zalo={zalo} onClose={close} />}
+      {open && <Drawer menu={menu} onClose={close} />}
     </>
   );
 }
 
-function Drawer({ menu, zalo, onClose }: { menu: Menu; zalo: string; onClose: () => void }) {
+function Drawer({ menu, onClose }: { menu: Menu; onClose: () => void }) {
   const box = useRef<HTMLDialogElement>(null);
   const me = session.use();
+  const site = useSite();
+  const { zalo } = site;
   useEffect(() => {
     const dialog = box.current;
     dialog?.showModal();
@@ -50,13 +54,17 @@ function Drawer({ menu, zalo, onClose }: { menu: Menu; zalo: string; onClose: ()
     >
       <nav aria-label="Menu" className="min-h-full">
         <div className="bg-green flex items-center gap-2 py-2.5 pr-2 pl-[18px] text-white">
-          <Link
-            href={me ? "/tai-khoan" : "/dang-nhap"}
-            className="flex min-h-12 flex-1 items-center gap-3 text-[17px] font-semibold"
-          >
-            <User aria-hidden size={24} />
-            <span className="truncate">{me ? me.name || "Tài khoản" : "Đăng nhập"}</span>
-          </Link>
+          {me || shows(site, "login") ? (
+            <Link
+              href={me ? "/tai-khoan" : "/dang-nhap"}
+              className="flex min-h-12 flex-1 items-center gap-3 text-[17px] font-semibold"
+            >
+              <User aria-hidden size={24} />
+              <span className="truncate">{me ? me.name || "Tài khoản" : "Đăng nhập"}</span>
+            </Link>
+          ) : (
+            <span className="flex min-h-12 flex-1 items-center text-[17px] font-semibold">{site.name}</span>
+          )}
           <button type="button" aria-label="Đóng menu" onClick={onClose} className="icon-btn size-12">
             <X aria-hidden size={26} />
           </button>
@@ -92,18 +100,22 @@ function Drawer({ menu, zalo, onClose }: { menu: Menu; zalo: string; onClose: ()
               Tra đơn hàng
             </Link>
           </li>
-          <li>
-            <Link href="/tai-khoan/diem" className={row}>
-              <Gift aria-hidden size={22} />
-              Điểm và quà tặng
-            </Link>
-          </li>
-          <li>
-            <Link href="/tin-tuc" className={row}>
-              <Newspaper aria-hidden size={22} />
-              Tin tức
-            </Link>
-          </li>
+          <Show part="points">
+            <li>
+              <Link href="/tai-khoan/diem" className={row}>
+                <Gift aria-hidden size={22} />
+                Điểm và quà tặng
+              </Link>
+            </li>
+          </Show>
+          <Show part="news">
+            <li>
+              <Link href="/tin-tuc" className={row}>
+                <Newspaper aria-hidden size={22} />
+                Tin tức
+              </Link>
+            </li>
+          </Show>
           {zalo && (
             <li>
               <a href={zalo} target="_blank" rel="noopener" className={row}>

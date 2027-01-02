@@ -3,14 +3,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/cards/ProductCard";
+import { Show } from "@/components/layout/SiteProvider";
 import { BuyBox } from "@/components/product/BuyBox";
 import { Gallery } from "@/components/product/Gallery";
 import { Reviews } from "@/components/product/Reviews";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Photo } from "@/components/ui/Photo";
-import { zaloUrl } from "@/config/site";
-import { getCatalog, getNews, getProduct, getReviews, getStore } from "@/lib/api/server";
+import { getCatalog, getNews, getProduct, getReviews, getSite, getStore } from "@/lib/api/server";
 import { product as productLd } from "@/lib/seo/jsonld";
 import { pageMeta } from "@/lib/seo/metadata";
 import { loadMenu } from "@/lib/store/menu";
@@ -38,8 +38,9 @@ const RELATED = 4;
 
 export default async function ProductPage({ params }: Props) {
   const p = await load(params);
-  const [store, menu, catalog, reviews, news] = await Promise.all([
+  const [store, site, menu, catalog, reviews, news] = await Promise.all([
     getStore(),
+    getSite(),
     loadMenu(),
     getCatalog(),
     getReviews(p.id),
@@ -70,9 +71,9 @@ export default async function ProductPage({ params }: Props) {
       />
       <div className="grid items-start gap-0 lg:grid-cols-2 lg:gap-12">
         <Gallery images={p.images.length ? p.images : [p.image]} name={p.name} />
-        <BuyBox product={{ ...p }} freeShipFrom={store?.free_ship_from ?? 0} zalo={zaloUrl(store?.phone ?? "")} />
+        <BuyBox product={{ ...p }} freeShipFrom={store?.free_ship_from ?? 0} />
       </div>
-      <div className={`grid items-start gap-3.5 lg:gap-6 ${reviews?.summary.total ? "lg:grid-cols-2" : ""}`}>
+      <div className={"grid items-start gap-3.5 lg:gap-6 lg:has-[>:nth-child(2)]:grid-cols-2"}>
         <section aria-labelledby="mo-ta" className="card flex min-w-0 flex-col gap-4">
           <h2 id="mo-ta" className="card-title">
             Mô tả sản phẩm
@@ -87,7 +88,11 @@ export default async function ProductPage({ params }: Props) {
             ))}
           </dl>
         </section>
-        {reviews && reviews.summary.total > 0 && <Reviews productId={p.id} first={reviews} />}
+        {reviews && reviews.summary.total > 0 && (
+          <Show part="reviews">
+            <Reviews productId={p.id} first={reviews} />
+          </Show>
+        )}
       </div>
       {!!p.plants?.length && (
         <section aria-labelledby="thao-moc" className="card flex flex-col gap-4">
@@ -116,28 +121,30 @@ export default async function ProductPage({ params }: Props) {
         </section>
       )}
       {related.length > 0 && (
-        <section aria-labelledby="goi-y" className="flex flex-col gap-3.5 lg:gap-5">
-          <div className="flex items-center justify-between gap-4">
-            <h2 id="goi-y" className="heading lg:text-[34px]">
-              Có thể bạn thích
-            </h2>
-            <Link
-              href={line?.path ?? "/san-pham"}
-              className="text-green-ink inline-flex min-h-11 items-center gap-1 font-semibold whitespace-nowrap hover:underline"
-            >
-              Xem hết <ChevronRight aria-hidden size={20} />
-            </Link>
-          </div>
-          <ul className="grid grid-cols-2 gap-2.5 md:grid-cols-4 lg:gap-3.5">
-            {related.map((o) => (
-              <li key={o.id} className="grid">
-                <ProductCard product={o} sizes="(min-width: 1024px) 320px, (min-width: 768px) 25vw, 50vw" />
-              </li>
-            ))}
-          </ul>
-        </section>
+        <Show part="related">
+          <section aria-labelledby="goi-y" className="flex flex-col gap-3.5 lg:gap-5">
+            <div className="flex items-center justify-between gap-4">
+              <h2 id="goi-y" className="heading lg:text-[34px]">
+                Có thể bạn thích
+              </h2>
+              <Link
+                href={line?.path ?? "/san-pham"}
+                className="text-green-ink inline-flex min-h-11 items-center gap-1 font-semibold whitespace-nowrap hover:underline"
+              >
+                Xem hết <ChevronRight aria-hidden size={20} />
+              </Link>
+            </div>
+            <ul className="grid grid-cols-2 gap-2.5 md:grid-cols-4 lg:gap-3.5">
+              {related.map((o) => (
+                <li key={o.id} className="grid">
+                  <ProductCard product={o} sizes="(min-width: 1024px) 320px, (min-width: 768px) 25vw, 50vw" />
+                </li>
+              ))}
+            </ul>
+          </section>
+        </Show>
       )}
-      <JsonLd data={productLd(p)} />
+      <JsonLd data={productLd(p, site)} />
     </main>
   );
 }

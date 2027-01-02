@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { AddressFields } from "@/components/forms/AddressFields";
 import { Field, Select } from "@/components/forms/Field";
+import { useSite } from "@/components/layout/SiteProvider";
 import { Dialog } from "@/components/ui/Dialog";
 import { Alert, Loading, Notice } from "@/components/ui/Notice";
 import { Photo } from "@/components/ui/Photo";
@@ -12,12 +13,14 @@ import { Stepper } from "@/components/ui/Stepper";
 import { useCheckout } from "@/hooks/useCheckout";
 import { messageOf } from "@/lib/api/error";
 import { countOf, lineKey, removeLine, setQuantity } from "@/lib/store/cart";
+import { shows } from "@/lib/store/site";
 import { useReady } from "@/lib/store/stored";
 import { money } from "@/lib/utils/format";
 import { productPath } from "@/lib/utils/urls";
 import { Totals } from "./Totals";
 
 export function CheckoutForm() {
+  const site = useSite();
   const ready = useReady();
   const { form, ...c } = useCheckout();
   const { lines, loading, error, reload, store } = c.details;
@@ -130,7 +133,7 @@ export function CheckoutForm() {
       </section>
 
       <div className="flex min-w-0 flex-col gap-3.5 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:gap-5">
-        {!c.me && (
+        {!c.me && shows(site, "login") && (
           <div className="rounded-card flex flex-wrap items-center gap-3.5 bg-white px-5 py-[18px]">
             <p className="min-w-60 flex-1">
               <b className="block text-[17px] font-semibold">Mua không cần tài khoản</b>

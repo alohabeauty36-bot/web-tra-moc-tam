@@ -15,7 +15,7 @@ export default function GlobalError({ reset }: { error: Error; reset: () => void
           font: "16px/1.6 system-ui, sans-serif",
         }}
       >
-        <title>Trang đang bảo trì | Trà Mộc Tâm</title>
+        <title>Trang đang bảo trì</title>
         <main style={{ padding: 24, maxWidth: 420, textAlign: "center" }}>
           <h1>Trang đang bảo trì</h1>
           <p>Giỏ hàng của bạn vẫn còn. Đợi ít phút rồi bấm Tải lại.</p>

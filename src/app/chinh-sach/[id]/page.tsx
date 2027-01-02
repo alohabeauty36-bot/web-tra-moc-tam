@@ -3,8 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { policies, UPDATED } from "@/config/policies";
-import { SITE } from "@/config/site";
-import { getStore } from "@/lib/api/server";
+import { getSite } from "@/lib/api/server";
 import { pageMeta } from "@/lib/seo/metadata";
 
 export const revalidate = 60;
@@ -14,7 +13,7 @@ type Props = { params: Promise<{ id: string }> };
 
 async function load(params: Props["params"]) {
   const { id } = await params;
-  const all = policies((await getStore())?.phone);
+  const all = policies(await getSite());
   return { all, policy: all.find((p) => p.id === id) ?? notFound() };
 }
 
@@ -22,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { policy: p } = await load(params);
   return pageMeta({
     title: `Chính sách ${p.name.charAt(0).toLowerCase()}${p.name.slice(1)}`,
-    description: `${p.about}. Chính sách của ${SITE.name}, cập nhật ngày ${UPDATED}.`,
+    description: ({ name: shop }) => `${p.about}. Chính sách của ${shop}, cập nhật ngày ${UPDATED}.`,
     path: `/chinh-sach/${p.id}`,
   });
 }

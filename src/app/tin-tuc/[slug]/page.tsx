@@ -5,7 +5,7 @@ import { NewsNote } from "@/components/sections/NewsList";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Photo } from "@/components/ui/Photo";
-import { getArticle, getNews } from "@/lib/api/server";
+import { getArticle, getNews, getSite } from "@/lib/api/server";
 import { article as articleLd } from "@/lib/seo/jsonld";
 import { pageMeta } from "@/lib/seo/metadata";
 import { date } from "@/lib/utils/format";
@@ -113,7 +113,7 @@ export default async function ArticlePage({ params }: Props) {
           </section>
         )}
       </div>
-      <JsonLd data={articleLd(a)} />
+      <JsonLd data={articleLd(a, await getSite())} />
     </main>
   );
 }

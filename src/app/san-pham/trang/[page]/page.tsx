@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ListingPage, pageOf } from "@/components/sections/ListingPage";
-import { SITE } from "@/config/site";
 import { pageMeta } from "@/lib/seo/metadata";
 import { pagePath } from "@/lib/utils/urls";
 import { allPageParams } from "@/lib/store/params";
@@ -13,7 +12,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = pageOf((await params).page);
   return pageMeta({
     title: `Tất cả sản phẩm, trang ${page}`,
-    description: `Các món đang bán ở ${SITE.name}, trang ${page}.`,
+    description: ({ name: shop }) => `Các món đang bán ở ${shop}, trang ${page}.`,
     path: pagePath("/san-pham", page),
   });
 }

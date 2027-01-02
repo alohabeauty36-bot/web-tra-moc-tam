@@ -1,4 +1,6 @@
 /** Dữ liệu máy chủ App Shoppe trả về. Ý nghĩa từng trường: docs/ZALO_MINI_APP.md và docs/WEBSITE.md bên repo api_products. */
+import type { WebConfig } from "./site";
+
 export type Page<T> = { page: number; total_pages: number; items: T[] };
 export type ShippingZone = { name: string; fee: number; provinces?: string[] };
 export type Store = {
@@ -13,6 +15,7 @@ export type Store = {
   offers?: boolean;
   wheel?: Wheel | null;
   point_spend?: number;
+  web?: WebConfig;
 };
 /** Vòng quay. rate: phần trăm trúng, cộng lại bằng 100. days: số ngày dùng mã. */
 export type Wheel = { prizes: { discount: number; min_goods: number; rate: number }[]; days: number };

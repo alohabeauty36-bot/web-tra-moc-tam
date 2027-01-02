@@ -1,12 +1,13 @@
 import { CheckoutForm } from "@/components/order/CheckoutForm";
 import { pageMeta } from "@/lib/seo/metadata";
 
-export const metadata = pageMeta({
-  title: "Giỏ hàng và đặt hàng",
-  description: "Xem lại món đã chọn và đặt hàng.",
-  path: "/gio-hang",
-  index: false,
-});
+export const generateMetadata = () =>
+  pageMeta({
+    title: "Giỏ hàng và đặt hàng",
+    description: "Xem lại món đã chọn và đặt hàng.",
+    path: "/gio-hang",
+    index: false,
+  });
 
 const CartPage = () => (
   <main className="wrap flex flex-col gap-3.5 pt-4 pb-8 lg:gap-[22px] lg:pt-8 lg:pb-16">

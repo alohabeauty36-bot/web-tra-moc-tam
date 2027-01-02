@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { CouponTicket } from "@/components/account/CouponTicket";
+import { useSite } from "@/components/layout/SiteProvider";
 import { Loading, Notice } from "@/components/ui/Notice";
 import { Photo } from "@/components/ui/Photo";
 import { toast } from "@/components/ui/Toast";
@@ -13,6 +14,7 @@ import { cancelGuestOrder, cancelOrder, findOrder, getOrder } from "@/lib/api/cl
 import { ApiError, messageOf } from "@/lib/api/error";
 import { discountOf, STATUS, stepOf, STEPS } from "@/lib/store/order";
 import { guestOrders, session } from "@/lib/store/session";
+import { shows } from "@/lib/store/site";
 import { useReady } from "@/lib/store/stored";
 import { dateTime, money, number } from "@/lib/utils/format";
 import { productPath, orderPath } from "@/lib/utils/urls";
@@ -25,7 +27,9 @@ import { Totals } from "./Totals";
 const POLL = 20_000;
 const POLL_TIMES = 45; // 15 phút
 
-export function OrderView({ code, zalo }: { code: string; zalo: string }) {
+export function OrderView({ code }: { code: string }) {
+  const site = useSite();
+  const { zalo } = site;
   const ready = useReady();
   const justPlaced = useSearchParams().get("moi") === "1";
   const me = session.use();
@@ -174,7 +178,7 @@ export function OrderView({ code, zalo }: { code: string; zalo: string }) {
               )}
             </section>
           )}
-          {canEarn && (
+          {canEarn && shows(site, "login") && (
             <section
               aria-labelledby="diem"
               className="bg-cream rounded-card flex flex-col gap-3 px-5 py-[22px] lg:px-6"

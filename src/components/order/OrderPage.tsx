@@ -5,9 +5,9 @@ import { useSearchParams } from "next/navigation";
 import { Notice } from "@/components/ui/Notice";
 import { OrderView } from "./OrderView";
 
-export function OrderPage({ zalo }: { zalo: string }) {
+export function OrderPage() {
   const code = (useSearchParams().get("ma") ?? "").toUpperCase();
-  if (/^[A-Z0-9-]{4,20}$/.test(code)) return <OrderView key={code} code={code} zalo={zalo} />;
+  if (/^[A-Z0-9-]{4,20}$/.test(code)) return <OrderView key={code} code={code} />;
   return (
     <>
       <h1 className="title">Đơn hàng</h1>

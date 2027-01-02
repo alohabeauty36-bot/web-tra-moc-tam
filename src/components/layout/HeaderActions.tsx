@@ -7,7 +7,10 @@ import { useEffect } from "react";
 import { getPoints } from "@/lib/api/client";
 import { cart, countOf, goodsOf } from "@/lib/store/cart";
 import { session, useSummary } from "@/lib/store/session";
+import { shows } from "@/lib/store/site";
 import { money, number } from "@/lib/utils/format";
+
+import { useSite } from "./SiteProvider";
 
 const useAccount = () => {
   const me = session.use();
@@ -28,6 +31,8 @@ export function AccountLink({ small }: { small?: boolean }) {
   useEffect(() => {
     if (token && !small) getPoints().catch(() => {}); // mỗi lần mở web hỏi lại một lần, không được thì giữ số cũ
   }, [token, small]);
+  const login = shows(useSite(), "login");
+  if (!token && !login) return null;
   return small ? (
     <Link href={href} aria-label={label} className="icon-btn hover:bg-green-dark text-white">
       <User aria-hidden size={24} />
