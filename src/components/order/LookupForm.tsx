@@ -8,6 +8,7 @@ import { findOrder } from "@/lib/api/client";
 import { messageOf } from "@/lib/api/error";
 import { keepGuestOrder } from "@/lib/store/session";
 import { errorsOf, lookupSchema, type Errors } from "@/lib/validations/checkout";
+import { orderPath } from "@/lib/utils/urls";
 
 /** Tra đơn bằng mã đơn và số điện thoại đã đặt. Số điện thoại không đưa lên địa chỉ trang. */
 export function LookupForm({ code: known = "" }: { code?: string }) {
@@ -27,7 +28,7 @@ export function LookupForm({ code: known = "" }: { code?: string }) {
     try {
       const order = await findOrder(result.data.code, result.data.phone);
       keepGuestOrder({ code: order.code, phone: result.data.phone, at: Date.now() });
-      if (order.code !== known) router.push(`/don-hang/${order.code}`);
+      if (order.code !== known) router.push(orderPath(order.code));
     } catch (e) {
       setProblem(messageOf(e));
     }

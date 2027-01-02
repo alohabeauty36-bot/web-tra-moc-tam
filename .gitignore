@@ -1,5 +1,6 @@
 node_modules/
 .next/
+/web-html/
 out/
 .env
 .env.local

@@ -15,7 +15,7 @@ import { discountOf, STATUS, stepOf, STEPS } from "@/lib/store/order";
 import { guestOrders, session } from "@/lib/store/session";
 import { useReady } from "@/lib/store/stored";
 import { dateTime, money, number } from "@/lib/utils/format";
-import { productPath } from "@/lib/utils/urls";
+import { productPath, orderPath } from "@/lib/utils/urls";
 import type { Order } from "@/types/store";
 import { BankTransfer } from "./BankTransfer";
 import { CancelDialog } from "./CancelDialog";
@@ -183,7 +183,10 @@ export function OrderView({ code, zalo }: { code: string; zalo: string }) {
                 Nhận {number(order.points)} điểm cho đơn này
               </h2>
               <p>Đăng nhập để đơn được ghi vào tài khoản và điểm được cộng khi giao xong.</p>
-              <Link href={`/dang-nhap?ve=/don-hang/${order.code}`} className="btn btn-main self-start">
+              <Link
+                href={`/dang-nhap?ve=${encodeURIComponent(orderPath(order.code))}`}
+                className="btn btn-main self-start"
+              >
                 Đăng nhập
               </Link>
             </section>

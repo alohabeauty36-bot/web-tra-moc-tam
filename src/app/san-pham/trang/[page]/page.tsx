@@ -3,9 +3,10 @@ import { ListingPage, pageOf } from "@/components/sections/ListingPage";
 import { SITE } from "@/config/site";
 import { pageMeta } from "@/lib/seo/metadata";
 import { pagePath } from "@/lib/utils/urls";
+import { allPageParams } from "@/lib/store/params";
 
 export const revalidate = 60;
-export const generateStaticParams = () => [];
+export const generateStaticParams = allPageParams;
 type Props = { params: Promise<{ page: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

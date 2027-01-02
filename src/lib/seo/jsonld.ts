@@ -1,10 +1,10 @@
 import { SITE } from "@/config/site";
 import { clip } from "@/lib/utils/format";
-import { articlePath, productPath } from "@/lib/utils/urls";
+import { articlePath, productPath, withSlash } from "@/lib/utils/urls";
 import type { Article, Product, ProductDetail, Store } from "@/types/store";
 
 /** Dữ liệu có cấu trúc cho Google. Chỉ ghi điều khách cũng thấy trên trang; thiếu thông tin thì bỏ trường đó, không điền đại. */
-const abs = (path: string) => (path.startsWith("http") ? path : SITE.url + path);
+const abs = (path: string) => (path.startsWith("http") ? path : SITE.url + withSlash(path));
 const drop = <T extends object>(o: T) =>
   Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== "" && v !== null));
 const ORG = `${SITE.url}/#cua-hang`;
@@ -37,7 +37,7 @@ export const website = () => ({
   publisher: { "@id": ORG },
   potentialAction: {
     "@type": "SearchAction",
-    target: `${SITE.url}/tim-kiem?q={search_term_string}`,
+    target: `${SITE.url}/tim-kiem/?q={search_term_string}`,
     "query-input": "required name=search_term_string",
   },
 });

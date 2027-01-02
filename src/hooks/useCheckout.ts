@@ -15,6 +15,7 @@ import { checkoutSchema, errorsOf, type Errors } from "@/lib/validations/checkou
 import type { Coupon, NewOrder, Order } from "@/types/store";
 import { useCartDetails } from "./useCartDetails";
 import { useLoad } from "./useLoad";
+import { orderPath } from "@/lib/utils/urls";
 
 /** Ô sai do máy chủ báo, đổi sang tên ô trên trang. */
 const FIELD: Record<string, string> = {
@@ -98,7 +99,7 @@ export function useCheckout() {
   const open = (order: Order) => {
     pendingRef.set("");
     if (!me) keepGuestOrder({ code: order.code, phone: order.receiver.phone, claim: order.claim, at: Date.now() });
-    router.push(`/don-hang/${order.code}?moi=1`);
+    router.push(`${orderPath(order.code)}&moi=1`);
   };
 
   const refuse = (e: ApiError) => {

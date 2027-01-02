@@ -4,6 +4,7 @@ import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { guestOrders, session } from "@/lib/store/session";
 import { date } from "@/lib/utils/format";
+import { orderPath } from "@/lib/utils/urls";
 
 /** Các đơn đã đặt hoặc đã tra trên máy này. */
 export function MyGuestOrders() {
@@ -24,7 +25,7 @@ export function MyGuestOrders() {
           <ul>
             {orders.map((o) => (
               <li key={o.code} className="border-line flex items-center border-t">
-                <Link href={`/don-hang/${o.code}`} className="flex min-h-14 flex-1 items-center gap-3 hover:underline">
+                <Link href={orderPath(o.code)} className="flex min-h-14 flex-1 items-center gap-3 hover:underline">
                   <b className="font-semibold">{o.code}</b>
                   <span className="text-muted text-sm">{date(new Date(o.at).toISOString())}</span>
                   <ChevronRight aria-hidden size={20} className="ml-auto" />

@@ -1,6 +1,6 @@
 import "server-only";
 import { cache } from "react";
-import { SITE } from "@/config/site";
+import { SITE, STATIC } from "@/config/site";
 import type {
   Article,
   ArticleCard,
@@ -29,7 +29,10 @@ async function get<T>(path: string): Promise<T> {
   return readJson<T>(res);
 }
 
-/** Lúc build mà máy chủ App Shoppe chưa chạy thì vẫn build được; trang tự tải lại dữ liệu sau khi web chạy. */
+/**
+ * Lúc build mà máy chủ App Shoppe chưa chạy thì vẫn build được; trang tự tải lại dữ liệu sau khi web chạy.
+ * Web tĩnh thì dừng ngay, kể cả khi cửa hàng đang đóng: xuất ra trang trống rồi đẩy lên là mất web đang chạy.
+ */
 const building = process.env.NEXT_PHASE === "phase-production-build";
 
 /**
@@ -40,7 +43,7 @@ async function load<T>(path: string, fallback: T, soft = false): Promise<T> {
   try {
     return await get<T>(path);
   } catch (e) {
-    if (soft || building || (e instanceof ApiError && e.code === "STORE_CLOSED")) return fallback;
+    if (!STATIC && (soft || building || (e instanceof ApiError && e.code === "STORE_CLOSED"))) return fallback;
     throw e;
   }
 }

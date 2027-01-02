@@ -8,7 +8,9 @@ import type {
   NewOrder,
   Order,
   OrderPage,
+  Page,
   Points,
+  Product,
   ProductDetail,
   Referral,
   ReviewPage,
@@ -52,6 +54,13 @@ const maybeMine = <T>(path: string) => (session.get() ? mine<T>("GET", path) : c
 
 export const getStore = () => call<Store>("GET", "/store");
 export const getProduct = (id: string) => call<ProductDetail>("GET", `/store/products/${encodeURIComponent(id)}`);
+/** Mọi sản phẩm đang bán, để web tĩnh có giá mới. */
+export const getCatalog = async () => {
+  const page = (n: number) => call<Page<Product>>("GET", `/store/products?page=${n}`);
+  const first = await page(1);
+  const rest = await Promise.all(Array.from({ length: first.total_pages - 1 }, (_, i) => page(i + 2)));
+  return [first, ...rest].flatMap((p) => p.items);
+};
 export const getReviews = (id: string, page: number) =>
   call<ReviewPage>("GET", `/store/products/${encodeURIComponent(id)}/reviews?page=${page}`);
 export const getCoupons = () =>

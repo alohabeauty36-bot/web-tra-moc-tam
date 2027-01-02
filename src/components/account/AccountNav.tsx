@@ -2,7 +2,7 @@
 
 import { Disc3, Gift, Heart, MessageSquareText, ReceiptText, Ticket, Truck, Users } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePath } from "@/hooks/usePath";
 import { useEffect, useRef } from "react";
 import { getCoupons, getOrders, getSpins } from "@/lib/api/client";
 import { favorites } from "@/lib/store/choices";
@@ -21,7 +21,7 @@ const PAGES = [
 
 /** Cột trái trên máy tính, hàng nút vuốt ngang trên điện thoại. */
 export function AccountNav({ wheel }: { wheel: boolean }) {
-  const path = usePathname();
+  const path = usePath();
   const loved = favorites.use().length;
   const { orders, coupons, spins } = useSummary();
   const counts: Record<string, number | undefined> = {

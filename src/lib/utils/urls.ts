@@ -23,6 +23,10 @@ export const productPath = (id: string) => `/san-pham/${encodeURIComponent(id)}`
 export const categoryPath = (c: Category) => `/danh-muc/${withId(c.name, c.id)}`;
 export const articlePath = (a: Pick<ArticleCard, "id" | "title">) => `/tin-tuc/${withId(a.title, a.id)}`;
 export const topicPath = (name: string) => `/tin-tuc/chu-de/${slugify(name)}`;
+/** Trang xem một đơn. */
+export const orderPath = (code: string) => `/don-hang/xem/?ma=${encodeURIComponent(code)}`;
+/** Địa chỉ trang có dấu / cuối, đúng như địa chỉ web mở ra, để Google không gặp bước chuyển hướng. */
+export const withSlash = (path: string) => (/[?#]|\/$|\.[a-z0-9]+$/.test(path) ? path : `${path}/`);
 export const pagePath = (base: string, page: number) => (page > 1 ? `${base}/trang/${page}` : base);
 
 /** Số ở cuối địa chỉ. Đổi tên danh mục hay bài viết thì số vẫn giữ, địa chỉ cũ được chuyển sang địa chỉ mới. */

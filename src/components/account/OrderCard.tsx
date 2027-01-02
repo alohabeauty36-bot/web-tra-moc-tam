@@ -10,6 +10,7 @@ import { payText, STATUS } from "@/lib/store/order";
 import { reorder } from "@/lib/store/reorder";
 import { date, money } from "@/lib/utils/format";
 import type { Order } from "@/types/store";
+import { orderPath } from "@/lib/utils/urls";
 
 const SHOWN = 4;
 
@@ -63,7 +64,7 @@ export function OrderCard({ order: o }: { order: Order }) {
           <b className="text-lg font-bold">{money(o.total)}</b>
         </p>
         <div className="flex flex-wrap gap-2.5 max-sm:w-full max-sm:*:flex-1 max-sm:*:px-2">
-          <Link href={`/don-hang/${o.code}`} prefetch={false} className="btn btn-line btn-sm">
+          <Link href={orderPath(o.code)} prefetch={false} className="btn btn-line btn-sm">
             Xem đơn
           </Link>
           {o.status === "done" && (

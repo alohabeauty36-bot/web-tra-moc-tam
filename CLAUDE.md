@@ -6,10 +6,11 @@ Next.js (App Router, TypeScript strict, Tailwind 4) gọi API `/v1/store` của 
 - Không thêm database, không thêm thư viện khi viết được vài dòng.
 - API theo `docs/WEBSITE.md` và `docs/ZALO_MINI_APP.md` bên `api_products`. Kiểu dữ liệu ở `src/types/store.ts`, đổi API thì sửa cả hai.
 - Trang Google đọc được: dữ liệu lấy ở máy chủ (`lib/api/server.ts`, chỉ dùng trong Server Component), đặt `metadata` bằng `pageMeta`, thêm vào `sitemap.ts`, đúng một thẻ `h1`, JSON-LD chỉ ghi điều đang hiện trên trang. Trang riêng của khách: `index: false`.
+- Web phải xuất được ra HTML (`npm run build:html`) cho hosting không có Node.js: không dùng `searchParams`, `cookies`, Server Action, API route ở trang. Trang có địa chỉ thay đổi thì khai danh sách ở `lib/store/params.ts`. Địa chỉ trang có dấu `/` cuối (`withSlash`). Dòng bảo mật ở `config/headers.ts` dùng cho cả hai kiểu; cấu hình hosting ở `deploy/htaccess.mau`.
 - Dữ liệu của khách chỉ gọi từ trình duyệt (`lib/api/client.ts`). Không đưa token, số điện thoại lên địa chỉ trang, không ghi ra console.
 - Không bịa số đánh giá, số đã bán, thông tin người bán. Không có dữ liệu thì ẩn phần đó.
 - Tổng tiền trên web chỉ để xem trước (`lib/store/totals.ts`), máy chủ tính lại. Đổi cách tính ở `StoreOrder` thì sửa cả ở đây và Mini App.
 - Ô nhận tin ưu đãi không bao giờ tích sẵn. Chính sách ở `config/policies.ts` phải khớp `policies.ts` bên `zalo-app-mini`.
-- Tải nguồn ngoài mới (script, ảnh, khung) thì mở trong CSP ở `next.config.ts`.
+- Tải nguồn ngoài mới (script, ảnh, khung) thì mở trong CSP ở `src/config/headers.ts`.
 - Biến môi trường mới: khai ở `config/site.ts` và `.env.example`.
 - Xong việc chạy: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`.

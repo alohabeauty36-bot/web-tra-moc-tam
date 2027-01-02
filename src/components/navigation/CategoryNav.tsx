@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePath } from "@/hooks/usePath";
 import type { Menu } from "@/lib/store/menu";
 
 /** Hàng danh mục dưới đầu trang, trên máy tính. Trang chủ đã có cột danh mục riêng nên không hiện. */
 export function CategoryNav({ menu }: { menu: Menu }) {
-  const path = usePathname();
+  const path = usePath();
   if (path === "/") return null;
   const items = [
     ...menu.categories.map((c) => ({ ...c, sale: false })),

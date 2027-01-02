@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import { Photo } from "@/components/ui/Photo";
 import { StarIcon } from "@/components/ui/Stars";
+import { useLiveCard } from "@/hooks/useLive";
 import { money, number, percentOff, score } from "@/lib/utils/format";
 import { productPath } from "@/lib/utils/urls";
 import type { Product } from "@/types/store";
@@ -13,12 +16,13 @@ type Props = { product: Product; sizes?: string; eager?: boolean; stock?: boolea
 
 /** stock: hiện thanh số lượng còn lại thay cho sao, dùng ở khung giảm giá. */
 export function ProductCard({
-  product: p,
+  product,
   sizes = "(min-width: 1024px) 260px, (min-width: 768px) 25vw, 50vw",
   eager,
   stock,
   heading: Heading = "h3",
 }: Props) {
+  const p = useLiveCard(product);
   const off = percentOff(p.price, p.old_price);
   const facts = [p.rating?.total ? score(p.rating.average) : "", soldText(p.sold)].filter(Boolean).join(", ");
   return (

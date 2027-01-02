@@ -1,0 +1,48 @@
+# File này do deploy/xuat-html.mjs tạo ra. Sửa ở deploy/htaccess.mau bên kho mã, sửa thẳng trên hosting thì lần đẩy sau sẽ mất.
+Options -Indexes
+DirectoryIndex index.html index.php
+ErrorDocument 404 /404.html
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # {REDIRECTS}
+
+  # Danh sách file đã đẩy, chỉ dùng lúc cập nhật web
+  RewriteRule ^\.web-files\.json$ - [F]
+
+  # Trang không có: địa chỉ cũ của danh mục, bài viết thì chuyển sang địa chỉ mới, còn lại báo 404
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_URI} !^/(_next|\.well-known)/
+  RewriteRule ^ khong-thay.php [L]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html !-f
+  RewriteCond %{REQUEST_FILENAME}/index.php !-f
+  RewriteCond %{REQUEST_URI} !^/(_next|\.well-known)/
+  RewriteRule ^ khong-thay.php [L]
+</IfModule>
+
+# Chỉ áp cho trang HTML, để không đụng tới phần mềm khác nằm trong cùng hosting
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    # {HEADERS}
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Dữ liệu chuyển trang, có giá nên cũng phải mới
+  <FilesMatch "\.txt$">
+    Header set Cache-Control "no-cache"
+    Header set X-Robots-Tag "noindex"
+  </FilesMatch>
+  # Tên file mã có kèm dấu vân tay nội dung, đổi nội dung là đổi tên, nên giữ được lâu
+  <FilesMatch "\.(js|css|woff2)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.(webp|png|jpg|ico|svg)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript text/javascript application/json application/xml image/svg+xml
+</IfModule>

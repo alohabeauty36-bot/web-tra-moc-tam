@@ -1,0 +1,46 @@
+name: Đưa web lên hosting
+
+# Xuất web ra HTML rồi đẩy lên hosting qua FTPS. Chỉ chạy khi đã khai FTP_DIR, xem docs/DUA-LEN-MANG.md, cách A.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17,47 * * * *" # nửa giờ một lần, để sản phẩm và bài viết mới có trang riêng
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dua-len-hosting
+
+jobs:
+  dua-len:
+    if: vars.FTP_DIR != '' && vars.NEXT_PUBLIC_SITE_URL != '' && vars.NEXT_PUBLIC_API_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+      NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
+      NEXT_PUBLIC_SELLER_NAME: ${{ vars.NEXT_PUBLIC_SELLER_NAME }}
+      NEXT_PUBLIC_SELLER_ADDRESS: ${{ vars.NEXT_PUBLIC_SELLER_ADDRESS }}
+      NEXT_PUBLIC_SELLER_TAX_ID: ${{ vars.NEXT_PUBLIC_SELLER_TAX_ID }}
+      NEXT_PUBLIC_SELLER_EMAIL: ${{ vars.NEXT_PUBLIC_SELLER_EMAIL }}
+      NEXT_PUBLIC_ZALO_URL: ${{ vars.NEXT_PUBLIC_ZALO_URL }}
+      NEXT_PUBLIC_ZALO_LINK: ${{ vars.NEXT_PUBLIC_ZALO_LINK }}
+      NEXT_PUBLIC_NOINDEX: ${{ vars.NEXT_PUBLIC_NOINDEX }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build:html
+      - run: node deploy/day-len.mjs
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ vars.FTP_DIR }}
