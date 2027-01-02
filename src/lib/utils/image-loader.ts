@@ -3,6 +3,11 @@
  * Ảnh chưa chép (sản phẩm vừa thêm) thì .htaccess chuyển sang Google Drive, nên vẫn hiện.
  */
 export default function imageLoader({ src, width }: { src: string; width: number }) {
-  const id = /^https:\/\/drive\.google\.com\/thumbnail\?(?:.*&)?id=([\w-]+)/.exec(src)?.[1];
-  return id ? `/anh/${id}-${width}.webp` : src;
+  return copyOf(src, width, "webp");
 }
+
+/** Ảnh lớn cho Google (webp) và cho Facebook, Zalo khi chia sẻ link (jpg, vì không phải ứng dụng nào cũng đọc được webp). */
+export const copyOf = (src: string, width = 1280, type: "webp" | "jpg" = "webp") => {
+  const id = /^https:\/\/drive\.google\.com\/thumbnail\?(?:.*&)?id=([\w-]+)/.exec(src)?.[1];
+  return id ? `/anh/${id}-${width}.${type}` : src;
+};

@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { policies } from "@/config/policies";
 import { SITE } from "@/config/site";
 import { getCatalog, getCategories, getNews, getSite } from "@/lib/api/server";
+import { publicImage } from "@/lib/seo/image";
 import { shows } from "@/lib/store/site";
 import { articlePath, categoryPath, PAGES, policyPath, productPath, topicPath } from "@/lib/utils/urls";
 
@@ -21,7 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const url = (path: string, lastModified?: string, image?: string) => ({
     url: SITE.url + path,
     ...(lastModified && { lastModified }),
-    ...(image && { images: [image.replace(/&/g, "&amp;")] }),
+    ...(image && { images: [publicImage(image).replace(/&/g, "&amp;")] }),
   });
   return [
     url("/"),
