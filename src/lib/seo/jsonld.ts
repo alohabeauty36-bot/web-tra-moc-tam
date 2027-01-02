@@ -1,6 +1,6 @@
 import { SITE } from "@/config/site";
 import { clip } from "@/lib/utils/format";
-import { articlePath, productPath } from "@/lib/utils/urls";
+import { articlePath, PAGES, productPath } from "@/lib/utils/urls";
 import { shows } from "@/lib/store/site";
 import type { Site } from "@/types/site";
 import type { Article, Product, ProductDetail } from "@/types/store";
@@ -43,7 +43,7 @@ export const website = (site: Site) => ({
   publisher: { "@id": ORG },
   potentialAction: {
     "@type": "SearchAction",
-    target: `${SITE.url}/tim-kiem/?q={search_term_string}`,
+    target: `${abs(PAGES.search)}?q={search_term_string}`,
     "query-input": "required name=search_term_string",
   },
 });
