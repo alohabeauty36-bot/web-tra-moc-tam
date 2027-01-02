@@ -12,6 +12,7 @@ import { favorites, toggleFavorite } from "@/lib/store/choices";
 import { useReady } from "@/lib/store/stored";
 import type { ProductDetail } from "@/types/store";
 import { LoadError } from "./MembersOnly";
+import { PAGES } from "@/lib/utils/urls";
 
 const STEP = 24;
 const loadAll = async (ids: string[]) => {
@@ -46,7 +47,7 @@ export function Favorites() {
         <Notice
           title="Chưa có món yêu thích"
           action={
-            <Link href="/san-pham" className="btn btn-main">
+            <Link href={PAGES.products} className="btn btn-main">
               Xem sản phẩm
             </Link>
           }

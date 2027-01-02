@@ -1,22 +1,12 @@
 import "server-only";
 import type { Metadata } from "next";
-import { notFound, permanentRedirect } from "next/navigation";
-import { getCatalog, getCategories } from "@/lib/api/server";
+import { getCatalog } from "@/lib/api/server";
 import { pageMeta } from "@/lib/seo/metadata";
 import { money } from "@/lib/utils/format";
-import { categoryPath, idOf, pagePath } from "@/lib/utils/urls";
+import { categoryPath, pagePath } from "@/lib/utils/urls";
+import type { Category } from "@/types/store";
 
-/** Tìm danh mục theo số ở cuối địa chỉ. Đổi tên danh mục thì địa chỉ cũ chuyển hẳn sang địa chỉ mới. */
-export async function findCategory(slug: string, page = 1) {
-  const category = (await getCategories()).find((c) => c.id === idOf(slug));
-  if (!category) notFound();
-  const path = categoryPath(category);
-  if (path !== `/danh-muc/${slug}`) permanentRedirect(pagePath(path, page));
-  return { ...category, path };
-}
-
-export async function categoryMeta(slug: string, page = 1): Promise<Metadata> {
-  const category = await findCategory(slug, page);
+export async function categoryMeta(category: Category, page: number): Promise<Metadata> {
   const items = (await getCatalog()).filter((p) => p.product_line === category.name);
   const names = items
     .slice(0, 3)
@@ -27,7 +17,7 @@ export async function categoryMeta(slug: string, page = 1): Promise<Metadata> {
     title: page > 1 ? `${category.name}, trang ${page}` : category.name,
     description: ({ name: shop }) =>
       `${category.name} ở ${shop}${page > 1 ? `, trang ${page}` : ""}: ${items.length} món.${from} ${names}`,
-    path: pagePath(category.path, page),
+    path: pagePath(categoryPath(category), page),
     image: items[0]?.image,
   });
 }

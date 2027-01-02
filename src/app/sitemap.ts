@@ -3,7 +3,7 @@ import { policies } from "@/config/policies";
 import { SITE } from "@/config/site";
 import { getCatalog, getCategories, getNews, getSite } from "@/lib/api/server";
 import { shows } from "@/lib/store/site";
-import { articlePath, categoryPath, productPath, topicPath, withSlash } from "@/lib/utils/urls";
+import { articlePath, categoryPath, PAGES, policyPath, productPath, topicPath } from "@/lib/utils/urls";
 
 export const revalidate = 600;
 
@@ -19,19 +19,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .sort()
     .at(-1);
   const url = (path: string, lastModified?: string, image?: string) => ({
-    url: SITE.url + withSlash(path),
+    url: SITE.url + path,
     ...(lastModified && { lastModified }),
     ...(image && { images: [image.replace(/&/g, "&amp;")] }),
   });
   return [
     url("/"),
-    url("/san-pham"),
-    ...(catalog.some((p) => p.old_price) ? [url("/giam-gia")] : []),
+    url(PAGES.products),
+    ...(catalog.some((p) => p.old_price) ? [url(PAGES.sale)] : []),
     ...categories.map((c) => url(categoryPath(c))),
-    ...catalog.map((p) => url(productPath(p.id), undefined, p.image)),
-    ...(news.items.length ? [url("/tin-tuc", latest)] : []),
+    ...catalog.map((p) => url(productPath(p), undefined, p.image)),
+    ...(news.items.length ? [url(PAGES.news, latest)] : []),
     ...news.topics.map((t) => url(topicPath(t.name))),
     ...news.items.map((a) => url(articlePath(a), a.updated_at ?? a.published_at, a.image)),
-    ...policies().map((p) => url(`/chinh-sach/${p.id}`)),
+    ...policies().map((p) => url(policyPath(p.id))),
   ];
 }

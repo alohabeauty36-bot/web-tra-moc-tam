@@ -16,7 +16,7 @@ import { countOf, lineKey, removeLine, setQuantity } from "@/lib/store/cart";
 import { shows } from "@/lib/store/site";
 import { useReady } from "@/lib/store/stored";
 import { money } from "@/lib/utils/format";
-import { productPath } from "@/lib/utils/urls";
+import { PAGES, policyPath, productPath } from "@/lib/utils/urls";
 import { Totals } from "./Totals";
 
 export function CheckoutForm() {
@@ -31,7 +31,7 @@ export function CheckoutForm() {
       <Notice
         title="Giỏ hàng đang trống"
         action={
-          <Link href="/san-pham" className="btn btn-main">
+          <Link href={PAGES.products} className="btn btn-main">
             Xem sản phẩm
           </Link>
         }
@@ -91,7 +91,7 @@ export function CheckoutForm() {
               </span>
               <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                 <div className="flex justify-between gap-2.5">
-                  <Link href={productPath(l.id)} className="font-medium hover:underline">
+                  <Link href={productPath(l)} className="font-medium hover:underline">
                     {l.name}
                   </Link>
                   <b className="font-semibold whitespace-nowrap">{money(l.price * l.quantity)}</b>
@@ -139,7 +139,7 @@ export function CheckoutForm() {
               <b className="block text-[17px] font-semibold">Mua không cần tài khoản</b>
               <span className="text-muted text-[15px]">Đăng nhập nếu bạn muốn tích điểm, đổi quà và xem lại đơn.</span>
             </p>
-            <Link href="/dang-nhap?ve=/gio-hang" className="btn btn-line btn-sm">
+            <Link href={`${PAGES.login}?ve=${PAGES.cart}`} className="btn btn-line btn-sm">
               Đăng nhập
             </Link>
           </div>
@@ -266,7 +266,7 @@ export function CheckoutForm() {
         )}
         <p className="text-muted text-sm leading-[21px]">
           Bấm Đặt hàng là bạn đồng ý mua các món trên và đồng ý với{" "}
-          <Link href="/chinh-sach/thanh-toan" target="_blank" className="link">
+          <Link href={policyPath("thanh-toan")} target="_blank" className="link">
             chính sách của cửa hàng
           </Link>
           .

@@ -3,9 +3,10 @@
  * Máy Windows bấm đúp dong-goi.bat; máy khác gõ: npm run build:html. GitHub cũng chạy file này (.github/workflows/web.yml).
  */
 import { spawnSync } from "node:child_process";
-import { copyFileSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { otherHost, securityHeaders } from "../src/config/headers.ts";
+import { REDIRECTS, toApache } from "../src/config/redirects.ts";
 import { ask, checkApi, ENV, install, makeEnv, readEnv, ROOT, stop, win } from "./chung.mjs";
 
 const OUT = join(ROOT, "web-html");
@@ -53,10 +54,16 @@ if (build.status !== 0)
     "Chưa xuất được web, web đang chạy trên hosting không bị ảnh hưởng. Xem dòng lỗi ở trên. Hay gặp: máy chủ API không trả lời, hoặc cửa hàng đang tắt ở trang quản trị.",
   );
 
-// Trang giữ chỗ cho danh sách trống (src/lib/store/params.ts)
-for (const entry of readdirSync(OUT, { recursive: true }).sort().reverse())
-  if (/(^|[\\/])khong-co(\.\w+)?$/.test(entry)) rmSync(join(OUT, entry), { recursive: true, force: true });
 for (const copy of ["404", "_not-found"]) rmSync(join(OUT, copy), { recursive: true, force: true }); // đã có 404.html
+
+// Next.js xuất trang /tra.html thành file tra.html.html, kèm thư mục tra.html chứa dữ liệu tải trước khi khách sắp bấm link.
+// Đổi về đúng tên tra.html; thư mục kia dời vào _next/trang, .htaccess dẫn tới đó.
+mkdirSync(join(OUT, "_next/trang"));
+for (const file of readdirSync(OUT).filter((f) => f.endsWith(".html.html"))) {
+  const page = file.slice(0, -5);
+  if (existsSync(join(OUT, page))) renameSync(join(OUT, page), join(OUT, "_next/trang", page));
+  renameSync(join(OUT, file), join(OUT, page));
+}
 
 // Nạp sau khi cài thư viện, vì file này cần sharp
 const { copyImages } = await import("./anh.mjs");
@@ -77,8 +84,20 @@ const redirects = [
       ]
     : []),
 ];
+// Đường dẫn đã đổi ở trang quản trị. Máy chủ bản cũ chưa có phần này thì bỏ qua.
+const moved = await fetch(`${api}/store/web/moved`, { signal: AbortSignal.timeout(15_000) })
+  .then((r) => (r.ok ? r.json() : { items: [] }))
+  .catch(() => ({ items: [] }));
+const old = [
+  ...moved.items
+    .filter((m) => [m.from, m.to].every((slug) => /^[a-z0-9-]+$/.test(slug)))
+    .map((m) => `RewriteRule ^${m.from}((?:-trang-\\d+)?)\\.html$ /${m.to}$1.html [R=301,L,E=doi_link:1]`),
+  ...REDIRECTS.slice(0, -1).map(toApache),
+  "RewriteCond %{DOCUMENT_ROOT}/$1.html -f",
+  ...REDIRECTS.slice(-1).map(toApache),
+];
 const headers = securityHeaders(site, api).map(({ key, value }) => `Header set ${key} "${value}"`);
-const fill = { REDIRECTS: redirects, HEADERS: headers };
+const fill = { REDIRECTS: [...redirects, ...old], HEADERS: headers };
 writeFileSync(
   join(OUT, ".htaccess"),
   readFileSync(join(ROOT, "deploy/htaccess.mau"), "utf8").replace(/^( *)# \{(\w+)\}$/gm, (_, pad, name) =>

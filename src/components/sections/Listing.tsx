@@ -8,7 +8,7 @@ import { Dialog } from "@/components/ui/Dialog";
 import { Notice } from "@/components/ui/Notice";
 import { useLiveProducts } from "@/hooks/useLive";
 import { filterProducts, PER_PAGE, PRICES, SORTS, type Filters } from "@/lib/store/filters";
-import { pagePath, withSlash } from "@/lib/utils/urls";
+import { pagePath } from "@/lib/utils/urls";
 import type { Product } from "@/types/store";
 
 type Props = {
@@ -18,7 +18,7 @@ type Props = {
   categories: string[];
   start?: Partial<Filters>;
   page?: number;
-  /** Địa chỉ trang, để link Xem thêm dẫn tới /trang/2. Trống thì chỉ xem thêm tại chỗ. */
+  /** Địa chỉ trang, để link Xem thêm dẫn tới trang 2. Trống thì chỉ xem thêm tại chỗ. */
   path?: string;
   empty?: ReactNode;
 };
@@ -158,7 +158,7 @@ export function Listing({ title, products: built, categories, start, page = 1, p
               (path && !touched && shown === PER_PAGE ? (
                 // Link thật để Google đi tiếp được; khách bấm thì mở thêm ngay tại chỗ
                 <a
-                  href={withSlash(pagePath(path, page + 1))}
+                  href={pagePath(path, page + 1)}
                   onClick={(e) => {
                     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
                     e.preventDefault();

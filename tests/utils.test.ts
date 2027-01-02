@@ -1,18 +1,19 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { otherHost } from "../src/config/headers.ts";
+import { REDIRECTS, toApache } from "../src/config/redirects.ts";
 import { clip, date, dateTime, money, percentOff, score } from "../src/lib/utils/format.ts";
 import { addressText, type Province } from "../src/lib/utils/places.ts";
 import imageLoader from "../src/lib/utils/image-loader.ts";
 import {
   articlePath,
   categoryPath,
-  idOf,
   orderPath,
   pagePath,
+  productPath,
   safePath,
   slugify,
-  withSlash,
+  splitPage,
 } from "../src/lib/utils/urls.ts";
 import { checkoutSchema, errorsOf, lookupSchema } from "../src/lib/validations/checkout.ts";
 
@@ -31,14 +32,37 @@ test("cắt mô tả ở chỗ hết từ", () => {
   assert.equal(clip("một hai ba bốn", 9), "một hai…");
   assert.equal(clip(" một \n hai "), "một hai");
 });
-test("địa chỉ trang không dấu, tìm lại được theo số ở cuối", () => {
+test("địa chỉ trang một cấp, đuôi .html", () => {
   assert.equal(slugify("Ấm, bình Đẹp!"), "am-binh-dep");
-  assert.equal(categoryPath({ id: 9, name: "Ấm, bình" }), "/danh-muc/am-binh-9");
-  assert.equal(articlePath({ id: 2, title: "???" }), "/tin-tuc/2");
-  assert.equal(idOf("am-binh-9"), 9);
-  assert.equal(idOf("am-binh"), null);
-  assert.equal(pagePath("/san-pham", 1), "/san-pham");
-  assert.equal(pagePath("/san-pham", 3), "/san-pham/trang/3");
+  assert.equal(productPath({ id: "tra-1", slug: "tra-dinh-lang" }), "/tra-dinh-lang.html");
+  assert.equal(productPath({ id: "TRA.1" }), "/tra-1.html");
+  assert.equal(categoryPath({ id: 9, name: "Ấm, bình", slug: "am-tra" }), "/am-tra.html");
+  // Máy chủ bản cũ chưa gửi slug
+  assert.equal(categoryPath({ id: 9, name: "Ấm, bình" }), "/am-binh-9.html");
+  assert.equal(articlePath({ id: 2, title: "???" }), "/2.html");
+  assert.equal(orderPath("DH12"), "/xem-don-hang.html?ma=DH12");
+});
+test("trang 2 trở đi nằm ngay trong tên, tách lại được", () => {
+  assert.equal(pagePath("/san-pham.html", 1), "/san-pham.html");
+  assert.equal(pagePath("/san-pham.html", 3), "/san-pham-trang-3.html");
+  assert.deepEqual(splitPage("/san-pham-trang-3.html"), { base: "/san-pham.html", page: 3 });
+  assert.deepEqual(splitPage("/tra-trang-1.html"), { base: "/tra-trang-1.html", page: 1 });
+});
+test("địa chỉ nhiều cấp kiểu cũ chuyển sang một cấp", () => {
+  const go = (path: string) => {
+    for (const line of REDIRECTS.map(toApache)) {
+      const [, from = "", to = ""] = line.split(" ");
+      const m = new RegExp(from).exec(path);
+      if (m) return to.replace(/\$(\d)/g, (_, n: string) => m[Number(n)] ?? "");
+    }
+  };
+  assert.equal(go("san-pham/tra-dinh-lang/"), "/tra-dinh-lang.html");
+  assert.equal(go("san-pham/trang/2/"), "/san-pham-trang-2.html");
+  assert.equal(go("danh-muc/am-binh-9/trang/2"), "/am-binh-trang-2.html");
+  assert.equal(go("tin-tuc/cay-sen-2026-1/"), "/cay-sen-2026.html");
+  assert.equal(go("tin-tuc/chu-de/co-cay/"), "/co-cay.html");
+  assert.equal(go("tai-khoan/diem/"), "/diem-va-qua.html");
+  assert.equal(go("gio-hang"), "/gio-hang.html");
 });
 test("đăng nhập xong không bị đưa sang web lạ", () => {
   assert.equal(safePath("/gio-hang", "/"), "/gio-hang");
@@ -62,14 +86,6 @@ test("kiểm tra ô nhập khi đặt hàng", () => {
   assert.deepEqual(Object.keys(errorsOf(bad.error)).sort(), ["name", "phone"]);
   const code = lookupSchema.safeParse({ code: " dh27 01012477", phone: "0912345678" });
   assert.equal(code.success && code.data.code, "DH2701012477");
-});
-
-test("địa chỉ có dấu / cuối, trừ file và địa chỉ có tham số", () => {
-  assert.equal(withSlash("/"), "/");
-  assert.equal(withSlash("/san-pham/tra-nhai"), "/san-pham/tra-nhai/");
-  assert.equal(withSlash("/hinh/logo.png"), "/hinh/logo.png");
-  assert.equal(withSlash("/?gt=A"), "/?gt=A");
-  assert.equal(orderPath("DH12"), "/don-hang/xem/?ma=DH12");
 });
 
 test("ảnh Google Drive lấy bản đã chép vào web, ảnh khác giữ nguyên", () => {

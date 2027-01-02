@@ -17,7 +17,7 @@ import { guestOrders, session } from "@/lib/store/session";
 import { shows } from "@/lib/store/site";
 import { useReady } from "@/lib/store/stored";
 import { dateTime, money, number } from "@/lib/utils/format";
-import { productPath, orderPath } from "@/lib/utils/urls";
+import { orderPath, PAGES, productPath } from "@/lib/utils/urls";
 import type { Order } from "@/types/store";
 import { BankTransfer } from "./BankTransfer";
 import { CancelDialog } from "./CancelDialog";
@@ -188,7 +188,7 @@ export function OrderView({ code }: { code: string }) {
               </h2>
               <p>Đăng nhập để đơn được ghi vào tài khoản và điểm được cộng khi giao xong.</p>
               <Link
-                href={`/dang-nhap?ve=${encodeURIComponent(orderPath(order.code))}`}
+                href={`${PAGES.login}?ve=${encodeURIComponent(orderPath(order.code))}`}
                 className="btn btn-main self-start"
               >
                 Đăng nhập
@@ -204,7 +204,7 @@ export function OrderView({ code }: { code: string }) {
                 Đơn này được quay một lượt
               </h2>
               <p>Lượt nào cũng trúng mã giảm giá cho đơn sau.</p>
-              <Link href="/tai-khoan/vong-quay" className="btn btn-main self-start">
+              <Link href={PAGES.wheel} className="btn btn-main self-start">
                 Quay ngay
               </Link>
             </section>
@@ -245,7 +245,11 @@ export function OrderView({ code }: { code: string }) {
                   </span>
                   <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                     <div className="flex justify-between gap-2.5">
-                      <Link href={productPath(i.product_id)} prefetch={false} className="font-medium hover:underline">
+                      <Link
+                        href={productPath({ id: i.product_id })}
+                        prefetch={false}
+                        className="font-medium hover:underline"
+                      >
                         {i.name}
                       </Link>
                       <b className="font-semibold whitespace-nowrap">{money(i.price * i.quantity)}</b>

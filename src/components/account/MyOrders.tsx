@@ -14,6 +14,7 @@ import { LinkZalo } from "./LinkZalo";
 import { LoadError, MembersOnly } from "./MembersOnly";
 import { OrderCard } from "./OrderCard";
 import { RewardList } from "./RewardList";
+import { PAGES } from "@/lib/utils/urls";
 
 type Filter = { name: string; statuses: OrderStatus[] };
 const ALL: Filter = { name: "Tất cả", statuses: [] };
@@ -36,7 +37,7 @@ export const MyOrders = () => (
     title="Tài khoản"
     why="Đăng nhập để xem mọi đơn, điểm tích được và mua lại nhanh."
     extra={
-      <Link href="/don-hang" className="btn btn-line">
+      <Link href={PAGES.lookup} className="btn btn-line">
         Tra đơn bằng mã
       </Link>
     }
@@ -110,7 +111,7 @@ function Orders() {
         <Notice
           title={filter.statuses.length ? "Không có đơn nào ở mục này" : "Bạn chưa có đơn nào"}
           action={
-            <Link href="/san-pham" className="btn btn-main">
+            <Link href={PAGES.products} className="btn btn-main">
               Xem sản phẩm
             </Link>
           }

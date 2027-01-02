@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { shows } from "@/lib/store/site";
 import { LogoImage } from "./Logo";
 import { useSite } from "./SiteProvider";
+import { PAGES, policyPath } from "@/lib/utils/urls";
 
 const row = "flex min-h-11 items-center hover:text-white hover:underline lg:min-h-[34px]";
 const Column = ({ title, children }: { title: string; children: ReactNode }) => (
@@ -63,14 +64,14 @@ export function Footer({ policies }: { policies: { id: string; short: string }[]
           )}
         </div>
         <Column title="Mua hàng">
-          <Item href="/don-hang">Tra cứu đơn hàng</Item>
-          {shows(site, "points") && <Item href="/tai-khoan/diem">Điểm và quà tặng</Item>}
-          {shows(site, "coupons") && <Item href="/tai-khoan/ma-giam-gia">Mã giảm giá</Item>}
-          {shows(site, "news") && <Item href="/tin-tuc">Tin tức</Item>}
+          <Item href={PAGES.lookup}>Tra cứu đơn hàng</Item>
+          {shows(site, "points") && <Item href={PAGES.points}>Điểm và quà tặng</Item>}
+          {shows(site, "coupons") && <Item href={PAGES.coupons}>Mã giảm giá</Item>}
+          {shows(site, "news") && <Item href={PAGES.news}>Tin tức</Item>}
         </Column>
         <Column title="Chính sách">
           {policies.map((p) => (
-            <Item key={p.id} href={`/chinh-sach/${p.id}`}>
+            <Item key={p.id} href={policyPath(p.id)}>
               {p.short}
             </Item>
           ))}

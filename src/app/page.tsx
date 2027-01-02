@@ -15,6 +15,7 @@ import { pageMeta } from "@/lib/seo/metadata";
 import { homeTitle } from "@/lib/store/site";
 import { loadMenu } from "@/lib/store/menu";
 import { percentOff } from "@/lib/utils/format";
+import { PAGES } from "@/lib/utils/urls";
 
 export const revalidate = 60;
 
@@ -61,7 +62,7 @@ export default async function HomePage() {
         <Notice
           title="Chưa tải được sản phẩm"
           action={
-            <Link href="/san-pham" className="btn btn-main">
+            <Link href={PAGES.products} className="btn btn-main">
               Thử lại
             </Link>
           }
@@ -93,7 +94,7 @@ export default async function HomePage() {
                   </ul>
                   {menu.hasSale && (
                     <Link
-                      href="/giam-gia"
+                      href={PAGES.sale}
                       className="bg-sale-soft text-sale-ink mt-1.5 flex min-h-[52px] items-center gap-3 rounded-lg px-3.5 font-semibold hover:underline"
                     >
                       <Ticket aria-hidden size={22} />
@@ -140,7 +141,7 @@ export default async function HomePage() {
                   {ends && <Countdown until={ends} />}
                 </div>
                 <Link
-                  href="/giam-gia"
+                  href={PAGES.sale}
                   className="inline-flex min-h-11 items-center font-semibold hover:underline max-lg:hidden"
                 >
                   Xem hết
@@ -155,7 +156,7 @@ export default async function HomePage() {
               </ul>
               {sale.length > 4 && (
                 <Link
-                  href="/giam-gia"
+                  href={PAGES.sale}
                   className="flex min-h-11 items-center justify-center font-semibold underline underline-offset-4 lg:hidden"
                 >
                   Xem hết hàng giảm giá
@@ -183,7 +184,7 @@ export default async function HomePage() {
                 ))}
               </ul>
               {catalog.length > best.length && (
-                <Link href="/san-pham" className="btn btn-line self-center">
+                <Link href={PAGES.products} className="btn btn-line self-center">
                   Xem thêm {catalog.length - best.length} món
                 </Link>
               )}
@@ -192,7 +193,7 @@ export default async function HomePage() {
           news: news.items.length > 0 && (
             <section aria-labelledby="tin" className="flex flex-col gap-3.5">
               <h2 id="tin" className="heading">
-                <Link href="/tin-tuc" className="hover:text-green-ink">
+                <Link href={PAGES.news} className="hover:text-green-ink">
                   <SectionTitle of="news">Tin tức</SectionTitle>
                 </Link>
               </h2>

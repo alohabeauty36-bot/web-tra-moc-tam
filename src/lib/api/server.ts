@@ -93,6 +93,11 @@ export const getReviews = cache((id: string) =>
 );
 export const getArticle = cache((id: number) => find<Article>(`/store/articles/${id}`));
 
+/** Địa chỉ cũ và địa chỉ đang dùng. Máy chủ bản cũ chưa có thì coi như không có gì. */
+export const getMoved = cache(
+  async () => (await find<{ items: { from: string; to: string }[] }>("/store/web/moved"))?.items ?? [],
+);
+
 /** Mọi bài viết, mới nhất trước, kèm các mục đang có bài. */
 export const getNews = cache(async (): Promise<{ items: ArticleCard[]; topics: Topic[] }> => {
   const path = (page: number) => `/store/articles?page=${page}`;

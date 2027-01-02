@@ -4,7 +4,7 @@ import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { guestOrders, session } from "@/lib/store/session";
 import { date } from "@/lib/utils/format";
-import { orderPath } from "@/lib/utils/urls";
+import { orderPath, PAGES } from "@/lib/utils/urls";
 
 /** Các đơn đã đặt hoặc đã tra trên máy này. */
 export function MyGuestOrders() {
@@ -13,7 +13,7 @@ export function MyGuestOrders() {
   return (
     <div className="flex flex-col gap-3.5">
       {me && (
-        <Link href="/tai-khoan" className="btn btn-line">
+        <Link href={PAGES.account} className="btn btn-line">
           Xem đơn trong tài khoản
         </Link>
       )}

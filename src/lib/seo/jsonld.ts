@@ -1,12 +1,12 @@
 import { SITE } from "@/config/site";
 import { clip } from "@/lib/utils/format";
-import { articlePath, productPath, withSlash } from "@/lib/utils/urls";
+import { articlePath, productPath } from "@/lib/utils/urls";
 import { shows } from "@/lib/store/site";
 import type { Site } from "@/types/site";
 import type { Article, Product, ProductDetail } from "@/types/store";
 
 /** Dữ liệu có cấu trúc cho Google. Chỉ ghi điều khách cũng thấy trên trang; thiếu thông tin thì bỏ trường đó, không điền đại. */
-const abs = (path: string) => (path.startsWith("http") ? path : SITE.url + withSlash(path));
+const abs = (path: string) => (path.startsWith("http") ? path : SITE.url + path);
 const drop = <T extends object>(o: T) =>
   Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== "" && v !== null));
 const ORG = `${SITE.url}/#cua-hang`;
@@ -69,7 +69,7 @@ const offer = (p: { price: number; in_stock: boolean; sale_until?: string | null
   });
 
 export const product = (p: ProductDetail, site: Site) => {
-  const url = abs(productPath(p.id));
+  const url = abs(productPath(p));
   return drop({
     "@context": "https://schema.org",
     "@type": "Product",
@@ -94,7 +94,7 @@ export const itemList = (products: Product[]) => ({
   itemListElement: products.map((p, i) => ({
     "@type": "ListItem",
     position: i + 1,
-    url: abs(productPath(p.id)),
+    url: abs(productPath(p)),
     name: p.name,
   })),
 });

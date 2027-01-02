@@ -37,10 +37,3 @@ export async function ListingPage({ title, path, start, page = 1 }: Props) {
     </main>
   );
 }
-
-/** Số trang trong địa chỉ. Trang 1 có địa chỉ riêng không kèm số nên /trang/1 là không có. */
-export const pageOf = (text: string) => {
-  const page = /^[1-9]\d{0,3}$/.test(text) ? Number(text) : 0;
-  if (page < 2) notFound();
-  return page;
-};

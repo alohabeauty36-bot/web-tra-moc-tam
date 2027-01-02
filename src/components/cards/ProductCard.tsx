@@ -59,7 +59,7 @@ export function ProductCard({
         </p>
         <Heading className="min-h-[42px] flex-1 text-[15px] leading-[21px] font-normal">
           <Link
-            href={productPath(p.id)}
+            href={productPath(p)}
             prefetch={false}
             className="group-hover:text-green-ink after:absolute after:inset-x-0 after:top-0 after:bottom-[68px]"
           >

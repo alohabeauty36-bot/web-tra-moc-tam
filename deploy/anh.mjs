@@ -25,7 +25,7 @@ export async function copyImages(root, out) {
 
   const wanted = new Map();
   for (const file of readdirSync(out, { recursive: true })) {
-    if (!file.endsWith(".html")) continue;
+    if (!file.endsWith(".html") || file.startsWith("_next")) continue;
     for (const [, id, width] of readFileSync(join(out, file), "utf8").matchAll(/\/anh\/([\w-]+)-(\d+)\.webp/g))
       wanted.set(id, (wanted.get(id) ?? new Set()).add(Number(width)));
   }

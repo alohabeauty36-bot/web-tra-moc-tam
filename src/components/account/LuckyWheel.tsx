@@ -14,6 +14,7 @@ import { money, number } from "@/lib/utils/format";
 import type { Coupon, Wheel } from "@/types/store";
 import { CouponTicket } from "./CouponTicket";
 import { LoadError, MembersOnly } from "./MembersOnly";
+import { PAGES } from "@/lib/utils/urls";
 
 const SPIN_MS = 4200;
 const COLORS = [
@@ -52,7 +53,7 @@ function Body() {
       <Notice
         title="Vòng quay đang nghỉ"
         action={
-          <Link href="/san-pham" className="btn btn-main">
+          <Link href={PAGES.products} className="btn btn-main">
             Xem sản phẩm
           </Link>
         }
@@ -118,7 +119,7 @@ function Play({ wheel: { prizes, days }, orders, onDone, onReload }: PlayProps) 
           <div className="flex flex-col items-center gap-3 text-center">
             <h2 className="card-title">Bạn chưa có lượt quay</h2>
             <p className="text-muted max-w-sm">Mỗi đơn hàng đã nhận được quay một lượt, trong 14 ngày từ khi nhận.</p>
-            <Link href="/san-pham" className="btn btn-line">
+            <Link href={PAGES.products} className="btn btn-line">
               Xem sản phẩm
             </Link>
           </div>
@@ -155,7 +156,7 @@ function Play({ wheel: { prizes, days }, orders, onDone, onReload }: PlayProps) 
         <Dialog title="Bạn trúng mã giảm giá" onClose={() => setWon(undefined)}>
           <CouponTicket coupon={won} />
           <p className="text-muted mt-4">Giỏ hàng tự dùng mã này khi có lợi nhất, bạn không cần chép lại.</p>
-          <Link href="/san-pham" className="btn btn-main mt-5 w-full">
+          <Link href={PAGES.products} className="btn btn-main mt-5 w-full">
             Mua sắm ngay
           </Link>
         </Dialog>

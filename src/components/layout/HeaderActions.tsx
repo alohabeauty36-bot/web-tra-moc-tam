@@ -11,18 +11,19 @@ import { shows } from "@/lib/store/site";
 import { money, number } from "@/lib/utils/format";
 
 import { useSite } from "./SiteProvider";
+import { PAGES } from "@/lib/utils/urls";
 
 const useAccount = () => {
   const me = session.use();
   const { points } = useSummary();
   return me
     ? {
-        href: "/tai-khoan",
+        href: PAGES.account,
         text: me.name.split(" ").slice(-2).join(" ") || "Tài khoản",
         points,
         label: "Tài khoản của bạn",
       }
-    : { href: "/dang-nhap", text: "Đăng nhập", points: undefined, label: "Đăng nhập" };
+    : { href: PAGES.login, text: "Đăng nhập", points: undefined, label: "Đăng nhập" };
 };
 
 export function AccountLink({ small }: { small?: boolean }) {
@@ -52,7 +53,7 @@ export function CartLink({ small }: { small?: boolean }) {
   if (small) {
     return (
       <Link
-        href="/gio-hang"
+        href={PAGES.cart}
         aria-label={`Giỏ hàng, ${count} món`}
         className="icon-btn hover:bg-green-dark relative text-white"
       >
@@ -67,7 +68,7 @@ export function CartLink({ small }: { small?: boolean }) {
   }
   return (
     <Link
-      href="/gio-hang"
+      href={PAGES.cart}
       className="bg-green-dark hover:bg-forest rounded-btn flex min-h-12 items-center gap-2.5 px-[18px] font-semibold whitespace-nowrap text-white transition-colors"
     >
       <ShoppingBag aria-hidden size={22} />

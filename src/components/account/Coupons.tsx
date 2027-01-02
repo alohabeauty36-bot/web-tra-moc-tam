@@ -8,6 +8,7 @@ import { session } from "@/lib/store/session";
 import { useReady } from "@/lib/store/stored";
 import { CouponTicket } from "./CouponTicket";
 import { LoadError } from "./MembersOnly";
+import { PAGES } from "@/lib/utils/urls";
 
 export function Coupons() {
   const ready = useReady();
@@ -37,7 +38,7 @@ export function Coupons() {
         <Notice
           title="Chưa có mã giảm giá"
           action={
-            <Link href="/giam-gia" className="btn btn-main">
+            <Link href={PAGES.sale} className="btn btn-main">
               Xem hàng đang giảm giá
             </Link>
           }

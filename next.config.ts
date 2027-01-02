@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { otherHost, securityHeaders } from "./src/config/headers";
+import { REDIRECTS } from "./src/config/redirects";
 
 /** WEB_TINH=1: xuất ra file HTML cho hosting không có Node.js (npm run build:html). */
 const html = process.env.WEB_TINH === "1";
@@ -14,7 +15,6 @@ const imageHosts = (process.env.IMAGE_HOSTS ?? "")
 const config: NextConfig = {
   agentRules: false,
   poweredByHeader: false,
-  trailingSlash: true, // mỗi trang là một thư mục có index.html, hosting nào cũng mở được
   env: {
     NEXT_PUBLIC_IMAGE_HOSTS: ["drive.google.com", ...imageHosts].join(","),
     NEXT_PUBLIC_WEB_TINH: html ? "1" : "",
@@ -54,8 +54,8 @@ const config: NextConfig = {
           },
           { source: "/hinh/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800" }] },
         ],
-        redirects: async () =>
-          www
+        redirects: async () => [
+          ...(www
             ? [
                 {
                   source: "/:path*",
@@ -64,7 +64,9 @@ const config: NextConfig = {
                   permanent: true,
                 },
               ]
-            : [],
+            : []),
+          ...REDIRECTS.map(({ from, to }) => ({ source: from, destination: to, permanent: true })),
+        ],
       }),
 };
 

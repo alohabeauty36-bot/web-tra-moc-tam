@@ -19,7 +19,8 @@ export type Store = {
 };
 /** Vòng quay. rate: phần trăm trúng, cộng lại bằng 100. days: số ngày dùng mã. */
 export type Wheel = { prizes: { discount: number; min_goods: number; rate: number }[]; days: number };
-export type Category = { id: number; name: string };
+/** slug: đường dẫn trên web đặt ở trang quản trị. */
+export type Category = { id: number; name: string; slug?: string };
 export type Variant = {
   id: number;
   name: string;
@@ -31,6 +32,7 @@ export type Variant = {
 };
 export type Product = {
   id: string;
+  slug?: string;
   name: string;
   image: string;
   price: number;
@@ -44,7 +46,7 @@ export type Product = {
   sold?: number;
   left?: number | null;
 };
-export type Plant = { id: number; name: string; summary: string; image: string };
+export type Plant = { id: number; slug?: string; name: string; summary: string; image: string };
 export type ProductDetail = Product & {
   description: string;
   images: string[];
@@ -77,6 +79,7 @@ export type Banner = {
 export type Topic = { id: string; name: string };
 export type ArticleCard = {
   id: number;
+  slug?: string;
   topic: string;
   topic_name: string;
   title: string;

@@ -8,6 +8,7 @@ import { Photo } from "@/components/ui/Photo";
 import { shows } from "@/lib/store/site";
 import type { Menu } from "@/lib/store/menu";
 import { session } from "@/lib/store/session";
+import { PAGES } from "@/lib/utils/urls";
 
 /** Menu ba gạch trên điện thoại, trượt ra từ bên phải. */
 export function MobileMenu({ menu }: { menu: Menu }) {
@@ -56,7 +57,7 @@ function Drawer({ menu, onClose }: { menu: Menu; onClose: () => void }) {
         <div className="bg-green flex items-center gap-2 py-2.5 pr-2 pl-[18px] text-white">
           {me || shows(site, "login") ? (
             <Link
-              href={me ? "/tai-khoan" : "/dang-nhap"}
+              href={me ? PAGES.account : PAGES.login}
               className="flex min-h-12 flex-1 items-center gap-3 text-[17px] font-semibold"
             >
               <User aria-hidden size={24} />
@@ -88,21 +89,21 @@ function Drawer({ menu, onClose }: { menu: Menu; onClose: () => void }) {
         <ul className="border-line mx-3 flex flex-col border-t px-1 py-1.5">
           {menu.hasSale && (
             <li>
-              <Link href="/giam-gia" className={`${row} text-sale`}>
+              <Link href={PAGES.sale} className={`${row} text-sale`}>
                 <Ticket aria-hidden size={22} />
                 Đang giảm giá
               </Link>
             </li>
           )}
           <li>
-            <Link href="/don-hang" className={row}>
+            <Link href={PAGES.lookup} className={row}>
               <ReceiptText aria-hidden size={22} />
               Tra đơn hàng
             </Link>
           </li>
           <Show part="points">
             <li>
-              <Link href="/tai-khoan/diem" className={row}>
+              <Link href={PAGES.points} className={row}>
                 <Gift aria-hidden size={22} />
                 Điểm và quà tặng
               </Link>
@@ -110,7 +111,7 @@ function Drawer({ menu, onClose }: { menu: Menu; onClose: () => void }) {
           </Show>
           <Show part="news">
             <li>
-              <Link href="/tin-tuc" className={row}>
+              <Link href={PAGES.news} className={row}>
                 <Newspaper aria-hidden size={22} />
                 Tin tức
               </Link>

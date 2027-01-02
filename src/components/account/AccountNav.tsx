@@ -2,33 +2,34 @@
 
 import { Disc3, Gift, Heart, MessageSquareText, ReceiptText, Ticket, Truck, Users } from "lucide-react";
 import Link from "next/link";
-import { usePath } from "@/hooks/usePath";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { getCoupons, getOrders, getSpins } from "@/lib/api/client";
 import { favorites } from "@/lib/store/choices";
 import { session, useSummary } from "@/lib/store/session";
+import { PAGES } from "@/lib/utils/urls";
 
-const PAGES = [
-  { href: "/tai-khoan", name: "Đơn mua", Icon: ReceiptText },
-  { href: "/tai-khoan/diem", name: "Điểm và quà tặng", Icon: Gift },
-  { href: "/tai-khoan/ma-giam-gia", name: "Mã giảm giá", Icon: Ticket },
-  { href: "/tai-khoan/vong-quay", name: "Vòng quay", Icon: Disc3 },
-  { href: "/tai-khoan/yeu-thich", name: "Yêu thích", Icon: Heart },
-  { href: "/tai-khoan/danh-gia", name: "Đánh giá của bạn", Icon: MessageSquareText },
-  { href: "/tai-khoan/dia-chi", name: "Địa chỉ nhận hàng", Icon: Truck },
-  { href: "/tai-khoan/gioi-thieu", name: "Giới thiệu bạn bè", Icon: Users },
+const LINKS = [
+  { href: PAGES.account, name: "Đơn mua", Icon: ReceiptText },
+  { href: PAGES.points, name: "Điểm và quà tặng", Icon: Gift },
+  { href: PAGES.coupons, name: "Mã giảm giá", Icon: Ticket },
+  { href: PAGES.wheel, name: "Vòng quay", Icon: Disc3 },
+  { href: PAGES.favorites, name: "Yêu thích", Icon: Heart },
+  { href: PAGES.reviews, name: "Đánh giá của bạn", Icon: MessageSquareText },
+  { href: PAGES.addresses, name: "Địa chỉ nhận hàng", Icon: Truck },
+  { href: PAGES.invite, name: "Giới thiệu bạn bè", Icon: Users },
 ];
 
 /** Cột trái trên máy tính, hàng nút vuốt ngang trên điện thoại. */
 export function AccountNav({ wheel }: { wheel: boolean }) {
-  const path = usePath();
+  const path = usePathname();
   const loved = favorites.use().length;
   const { orders, coupons, spins } = useSummary();
   const counts: Record<string, number | undefined> = {
-    "/tai-khoan": orders,
-    "/tai-khoan/ma-giam-gia": coupons,
-    "/tai-khoan/vong-quay": spins,
-    "/tai-khoan/yeu-thich": loved,
+    [PAGES.account]: orders,
+    [PAGES.coupons]: coupons,
+    [PAGES.wheel]: spins,
+    [PAGES.favorites]: loved,
   };
   const token = session.use()?.token;
   useEffect(() => {
@@ -50,7 +51,7 @@ export function AccountNav({ wheel }: { wheel: boolean }) {
         ref={list}
         className="relative flex gap-2 max-lg:overflow-x-auto max-lg:px-3 max-lg:py-1 md:max-lg:px-6 lg:flex-col lg:gap-1"
       >
-        {PAGES.filter((p) => wheel || !p.href.endsWith("vong-quay")).map(({ href, name, Icon }) => {
+        {LINKS.filter((p) => wheel || !p.href.endsWith("vong-quay")).map(({ href, name, Icon }) => {
           const on = path === href;
           return (
             <li key={href} className="flex-none">

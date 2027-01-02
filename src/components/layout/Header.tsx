@@ -6,6 +6,7 @@ import { AccountLink, BackButton, CartLink } from "./HeaderActions";
 import { Logo } from "./Logo";
 import { Show } from "./SiteProvider";
 import { SearchBox } from "./SearchBox";
+import { PAGES } from "@/lib/utils/urls";
 
 export const Header = ({ menu }: { menu: Menu }) => (
   <header className="bg-green text-white">
@@ -14,7 +15,7 @@ export const Header = ({ menu }: { menu: Menu }) => (
       <SearchBox id="tim" />
       <Show part="lookup">
         <Link
-          href="/don-hang"
+          href={PAGES.lookup}
           className="flex min-h-11 items-center gap-2 font-medium whitespace-nowrap hover:underline"
         >
           <ReceiptText aria-hidden size={22} />

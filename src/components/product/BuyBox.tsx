@@ -14,6 +14,7 @@ import { favorites, toggleFavorite } from "@/lib/store/choices";
 import { shows } from "@/lib/store/site";
 import { money, number, percentOff, score } from "@/lib/utils/format";
 import type { Product } from "@/types/store";
+import { PAGES } from "@/lib/utils/urls";
 
 type Props = { product: Product; freeShipFrom: number };
 
@@ -38,16 +39,16 @@ export function BuyBox({ product, freeShipFrom }: Props) {
     if (!ok)
       toast("Giỏ đã đủ 50 loại hàng, đặt đơn này trước nhé", {
         bad: true,
-        link: { href: "/gio-hang", text: "Xem giỏ" },
+        link: { href: PAGES.cart, text: "Xem giỏ" },
       });
     return ok;
   };
   const addOnly = () =>
     add() &&
     toast(`Đã thêm ${number(quantity)} ${variant ? variant.name : "món"} vào giỏ`, {
-      link: { href: "/gio-hang", text: "Xem giỏ" },
+      link: { href: PAGES.cart, text: "Xem giỏ" },
     });
-  const buyNow = () => add() && router.push("/gio-hang");
+  const buyNow = () => add() && router.push(PAGES.cart);
   const share = async () => {
     const url = window.location.origin + window.location.pathname;
     try {

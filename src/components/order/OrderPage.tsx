@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Notice } from "@/components/ui/Notice";
 import { OrderView } from "./OrderView";
+import { PAGES } from "@/lib/utils/urls";
 
 export function OrderPage() {
   const code = (useSearchParams().get("ma") ?? "").toUpperCase();
@@ -14,7 +15,7 @@ export function OrderPage() {
       <Notice
         title="Thiếu mã đơn"
         action={
-          <Link href="/don-hang" className="btn btn-main">
+          <Link href={PAGES.lookup} className="btn btn-main">
             Tra cứu đơn hàng
           </Link>
         }

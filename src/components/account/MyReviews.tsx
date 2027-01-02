@@ -47,7 +47,7 @@ function List() {
               <Photo src={i.image} alt="" sizes="68px" />
             </span>
             <div className="min-w-0 flex-[1_1_200px]">
-              <Link href={productPath(i.product_id)} prefetch={false} className="font-medium hover:underline">
+              <Link href={productPath({ id: i.product_id })} prefetch={false} className="font-medium hover:underline">
                 {i.name}
               </Link>
               {i.review ? (
