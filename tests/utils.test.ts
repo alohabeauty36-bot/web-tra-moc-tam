@@ -4,7 +4,7 @@ import { otherHost } from "../src/config/headers.ts";
 import { REDIRECTS, toApache } from "../src/config/redirects.ts";
 import { clip, date, dateTime, money, percentOff, score } from "../src/lib/utils/format.ts";
 import { addressText, type Province } from "../src/lib/utils/places.ts";
-import imageLoader from "../src/lib/utils/image-loader.ts";
+import imageLoader, { copyOf } from "../src/lib/utils/image-loader.ts";
 import {
   articlePath,
   categoryPath,
@@ -94,6 +94,7 @@ test("ảnh Google Drive lấy bản đã chép vào web, ảnh khác giữ nguy
     "/anh/a_B-1-384.webp",
   );
   assert.equal(imageLoader({ src: "/hinh/a.webp", width: 384 }), "/hinh/a.webp");
+  assert.equal(copyOf("https://drive.google.com/thumbnail?id=a_B-1&sz=w1000", 1280, "jpg"), "/anh/a_B-1-1280.jpg");
 });
 
 test("bản www và không www về một địa chỉ", () => {

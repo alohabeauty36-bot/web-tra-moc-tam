@@ -36,7 +36,7 @@ const START: WebConfig = {
 };
 
 const filled = (o: object) =>
-  Object.fromEntries(Object.entries(o).filter(([, v]) => v !== "" && v !== null && !(Array.isArray(v) && !v.length)));
+  Object.fromEntries(Object.entries(o).filter(([, v]) => v !== "" && v != null && !(Array.isArray(v) && !v.length)));
 
 export function siteOf(store: Store | null): Site {
   const web: WebConfig = { ...START, ...filled({ name: store?.name, logo: store?.logo }), ...filled(store?.web ?? {}) };

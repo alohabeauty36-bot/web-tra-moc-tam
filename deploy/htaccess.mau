@@ -16,7 +16,7 @@ AddDefaultCharset UTF-8
 
   # Ảnh chưa chép vào web thì lấy từ Google Drive
   RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteRule ^anh/([A-Za-z0-9_-]+)-(\d+)\.webp$ https://drive.google.com/thumbnail?id=$1&sz=w$2 [R=302,L]
+  RewriteRule ^anh/([A-Za-z0-9_-]+)-(\d+)\.(?:webp|jpg)$ https://drive.google.com/thumbnail?id=$1&sz=w$2 [R=302,L]
 
   # Trang không có thì báo 404
   RewriteCond %{REQUEST_FILENAME} !-f

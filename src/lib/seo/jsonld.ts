@@ -1,6 +1,8 @@
+import { CAM_KET } from "@/config/policies";
 import { SITE } from "@/config/site";
 import { clip } from "@/lib/utils/format";
-import { articlePath, PAGES, productPath } from "@/lib/utils/urls";
+import { publicImage } from "@/lib/seo/image";
+import { articlePath, PAGES, policyPath, productPath } from "@/lib/utils/urls";
 import { describe } from "@/lib/store/description";
 import { shows } from "@/lib/store/site";
 import type { Site } from "@/types/site";
@@ -16,21 +18,32 @@ export const organization = (site: Site) => {
   const links = [site.facebook, site.tiktok, site.youtube].filter(Boolean);
   return drop({
     "@context": "https://schema.org",
-    "@type": site.seller_address ? "Store" : "Organization",
+    "@type": "OnlineStore",
     "@id": ORG,
     name: site.name,
     legalName: site.seller_name,
     url: SITE.url,
-    logo: site.logo || abs("/hinh/logo-vuong.png"),
-    image: site.share_image || abs("/hinh/chia-se.jpg"),
+    logo: publicImage(site.logo) || abs("/hinh/logo-vuong.png"),
+    image: publicImage(site.share_image) || abs("/hinh/chia-se.jpg"),
     telephone: site.phone,
     email: site.email,
     taxID: site.seller_tax,
-    hasMap: site.seller_address ? site.map_url : undefined,
     sameAs: links.length ? links : undefined,
     address: site.seller_address
       ? { "@type": "PostalAddress", streetAddress: site.seller_address, addressCountry: "VN" }
       : undefined,
+    // Khớp mục "Khi nào được đổi trả" và "Ai trả phí" ở trang chính sách
+    hasMerchantReturnPolicy: {
+      "@type": "MerchantReturnPolicy",
+      applicableCountry: "VN",
+      returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+      merchantReturnDays: Number.parseInt(CAM_KET.doiY, 10),
+      merchantReturnLink: abs(policyPath("doi-tra")),
+      returnMethod: "https://schema.org/ReturnByMail",
+      refundType: ["https://schema.org/FullRefund", "https://schema.org/ExchangeRefund"],
+      returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
+      itemDefectReturnFees: "https://schema.org/FreeReturn",
+    },
   });
 };
 
@@ -76,7 +89,7 @@ export const product = (p: ProductDetail, site: Site) => {
     "@type": "Product",
     name: p.name,
     url,
-    image: p.images,
+    image: (p.images.length ? p.images : [p.image]).filter(Boolean).map((src) => publicImage(src)),
     description: clip(describe(p), 500),
     sku: p.id,
     category: p.product_line,
@@ -106,7 +119,7 @@ export const article = (a: Article, site: Site) =>
     "@type": "BlogPosting",
     headline: a.title,
     description: a.summary,
-    image: a.image ? [a.image] : undefined,
+    image: a.image ? [publicImage(a.image)] : undefined,
     datePublished: a.published_at,
     dateModified: a.updated_at ?? a.published_at,
     articleSection: a.topic_name,
