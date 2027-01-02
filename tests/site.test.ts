@@ -35,3 +35,7 @@ test("cài đặt ở trang quản trị đè lên giá trị có sẵn, ô tr�
 test("màu sai dạng không lọt vào CSS", () => {
   assert.equal(siteColors({ ...siteOf(store), color: "red}body{display:none" }), "");
 });
+
+test("máy chủ bản cũ không gửi logo thì để trống, không thành undefined", () => {
+  assert.equal(siteOf(store).logo, "");
+});
