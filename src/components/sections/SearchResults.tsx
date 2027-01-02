@@ -6,6 +6,7 @@ import { Notice } from "@/components/ui/Notice";
 import { searchProducts } from "@/lib/store/filters";
 import type { Product } from "@/types/store";
 import { Listing } from "./Listing";
+import { PAGES } from "@/lib/utils/urls";
 
 /** Tìm ngay trên trình duyệt trong danh sách sản phẩm gửi kèm trang. */
 export function SearchResults({ products }: { products: Product[] }) {
@@ -26,7 +27,7 @@ export function SearchResults({ products }: { products: Product[] }) {
       <Notice
         title={q ? `Không có món nào tên "${q}"` : "Bạn cần mua gì?"}
         action={
-          <Link href="/san-pham" className="btn btn-main">
+          <Link href={PAGES.products} className="btn btn-main">
             Xem tất cả sản phẩm
           </Link>
         }

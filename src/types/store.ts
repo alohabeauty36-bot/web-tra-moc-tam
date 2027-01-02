@@ -1,4 +1,6 @@
 /** Dữ liệu máy chủ App Shoppe trả về. Ý nghĩa từng trường: docs/ZALO_MINI_APP.md và docs/WEBSITE.md bên repo api_products. */
+import type { WebConfig } from "./site";
+
 export type Page<T> = { page: number; total_pages: number; items: T[] };
 export type ShippingZone = { name: string; fee: number; provinces?: string[] };
 export type Store = {
@@ -13,10 +15,12 @@ export type Store = {
   offers?: boolean;
   wheel?: Wheel | null;
   point_spend?: number;
+  web?: WebConfig;
 };
 /** Vòng quay. rate: phần trăm trúng, cộng lại bằng 100. days: số ngày dùng mã. */
 export type Wheel = { prizes: { discount: number; min_goods: number; rate: number }[]; days: number };
-export type Category = { id: number; name: string };
+/** slug: đường dẫn trên web đặt ở trang quản trị. */
+export type Category = { id: number; name: string; slug?: string };
 export type Variant = {
   id: number;
   name: string;
@@ -28,6 +32,7 @@ export type Variant = {
 };
 export type Product = {
   id: string;
+  slug?: string;
   name: string;
   image: string;
   price: number;
@@ -41,7 +46,7 @@ export type Product = {
   sold?: number;
   left?: number | null;
 };
-export type Plant = { id: number; name: string; summary: string; image: string };
+export type Plant = { id: number; slug?: string; name: string; summary: string; image: string };
 export type ProductDetail = Product & {
   description: string;
   images: string[];
@@ -54,6 +59,8 @@ export type ProductDetail = Product & {
   maker_name: string;
   maker_address: string;
   plants?: Plant[];
+  /** Nội dung viết riêng cho web. blocks trống thì dùng description. */
+  web?: { blocks: ArticleBlock[]; faqs: { q: string; a: string }[] };
 };
 export type Review = { id: number; name: string; stars: number; comment: string; variant: string; created_at: string };
 export type ReviewPage = Page<Review> & { summary: { average: number; total: number; stars: Record<string, number> } };
@@ -74,6 +81,7 @@ export type Banner = {
 export type Topic = { id: string; name: string };
 export type ArticleCard = {
   id: number;
+  slug?: string;
   topic: string;
   topic_name: string;
   title: string;

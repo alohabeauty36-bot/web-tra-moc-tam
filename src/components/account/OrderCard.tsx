@@ -10,7 +10,7 @@ import { payText, STATUS } from "@/lib/store/order";
 import { reorder } from "@/lib/store/reorder";
 import { date, money } from "@/lib/utils/format";
 import type { Order } from "@/types/store";
-import { orderPath } from "@/lib/utils/urls";
+import { orderPath, PAGES } from "@/lib/utils/urls";
 
 const SHOWN = 4;
 
@@ -25,7 +25,7 @@ export function OrderCard({ order: o }: { order: Order }) {
       if (!added) toast("Các món trong đơn này đang hết hàng. Bạn xem món khác nhé.", { bad: true });
       else {
         if (missed) toast("Có món đã hết hàng nên chưa thêm vào giỏ.", { bad: true });
-        return router.push("/gio-hang");
+        return router.push(PAGES.cart);
       }
     } catch (e) {
       toast(messageOf(e), { bad: true });
@@ -68,7 +68,7 @@ export function OrderCard({ order: o }: { order: Order }) {
             Xem đơn
           </Link>
           {o.status === "done" && (
-            <Link href="/tai-khoan/danh-gia" prefetch={false} className="btn btn-line btn-sm">
+            <Link href={PAGES.reviews} prefetch={false} className="btn btn-line btn-sm">
               Đánh giá
             </Link>
           )}

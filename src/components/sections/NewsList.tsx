@@ -7,7 +7,7 @@ import { Photo } from "@/components/ui/Photo";
 import { getNews } from "@/lib/api/server";
 import { NEWS_PER_PAGE as PER_PAGE } from "@/lib/store/params";
 import { date } from "@/lib/utils/format";
-import { articlePath, pagePath, topicPath } from "@/lib/utils/urls";
+import { articlePath, pagePath, PAGES, topicPath } from "@/lib/utils/urls";
 
 export const NewsNote = () => (
   <p className="text-muted text-sm">Bài viết để tham khảo, không thay lời khuyên của bác sĩ.</p>
@@ -21,7 +21,7 @@ export async function NewsList({ topic, page = 1 }: { topic?: string; page?: num
   if (page > 1 && !shown.length) notFound();
   const [top, ...rest] = shown;
   const tabs = [
-    { name: "Tất cả", path: "/tin-tuc", on: !topic },
+    { name: "Tất cả", path: PAGES.news, on: !topic },
     ...topics.map((t) => ({ name: t.name, path: topicPath(t.name), on: t.name === topic })),
   ];
   return (
@@ -30,7 +30,7 @@ export async function NewsList({ topic, page = 1 }: { topic?: string; page?: num
         <div>
           <Breadcrumbs
             crumbs={[
-              { name: "Tin tức", path: "/tin-tuc" },
+              { name: "Tin tức", path: PAGES.news },
               ...(topic ? [{ name: topic, path: topicPath(topic) }] : []),
             ]}
             hideOnPhone
@@ -85,12 +85,12 @@ export async function NewsList({ topic, page = 1 }: { topic?: string; page?: num
       {(page > 1 || list.length > page * PER_PAGE) && (
         <nav aria-label="Các trang" className="flex justify-center gap-3">
           {page > 1 && (
-            <Link href={pagePath(topic ? topicPath(topic) : "/tin-tuc", page - 1)} className="btn btn-line">
+            <Link href={pagePath(topic ? topicPath(topic) : PAGES.news, page - 1)} className="btn btn-line">
               Bài mới hơn
             </Link>
           )}
           {list.length > page * PER_PAGE && (
-            <Link href={pagePath(topic ? topicPath(topic) : "/tin-tuc", page + 1)} className="btn btn-line">
+            <Link href={pagePath(topic ? topicPath(topic) : PAGES.news, page + 1)} className="btn btn-line">
               Bài cũ hơn
             </Link>
           )}

@@ -6,6 +6,7 @@ import { Notice } from "@/components/ui/Notice";
 import { chosenReward } from "@/lib/store/choices";
 import { money, number } from "@/lib/utils/format";
 import type { Points } from "@/types/store";
+import { PAGES } from "@/lib/utils/urls";
 
 /** Quà đổi bằng điểm. Bấm Đổi là chọn quà cho lần đặt tới, chưa trừ điểm. */
 export function RewardList({ points: { points, rewards } }: { points: Points }) {
@@ -40,7 +41,7 @@ export function RewardList({ points: { points, rewards } }: { points: Points }) 
                 onClick={() => {
                   if (chosen === r.id) return chosenReward.set(null);
                   chosenReward.set(r.id);
-                  router.push("/gio-hang");
+                  router.push(PAGES.cart);
                 }}
                 className="btn btn-line min-h-11 px-4"
               >

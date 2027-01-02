@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Photo } from "@/components/ui/Photo";
 import { money, percentOff } from "@/lib/utils/format";
-import { productPath } from "@/lib/utils/urls";
+import { PAGES, productPath } from "@/lib/utils/urls";
 import type { Menu } from "@/lib/store/menu";
 import type { Banner, Product } from "@/types/store";
 
@@ -17,7 +17,7 @@ export function Hero({ banners, products, menu }: { banners: Banner[]; products:
     return (
       <ul aria-label="Khuyến mãi" className="rounded-card flex snap-x snap-mandatory overflow-x-auto">
         {banners.map((b, i) => {
-          const href = bannerPath(b, menu);
+          const href = bannerPath(b, menu, products);
           const picture = <Photo src={b.image} alt={b.alt} sizes="(min-width: 1024px) 750px, 100vw" eager={i === 0} />;
           const box = "bg-photo relative block aspect-[9/4] w-full lg:aspect-auto lg:h-full lg:min-h-[360px]";
           return (
@@ -42,7 +42,7 @@ export function Hero({ banners, products, menu }: { banners: Banner[]; products:
   const title = top.off ? [line?.name ?? "Đang giảm", `giảm đến ${top.off}%`] : [top.p.name];
   return (
     <Link
-      href={top.off && line ? line.path : productPath(top.p.id)}
+      href={top.off && line ? line.path : productPath(top.p)}
       className="bg-yellow rounded-card relative block min-h-[190px] overflow-hidden lg:min-h-[360px]"
     >
       <span className="absolute right-[-4%] bottom-[-10%] h-[124%] w-[60%]">
@@ -67,13 +67,13 @@ export function Hero({ banners, products, menu }: { banners: Banner[]; products:
   );
 }
 
-const bannerPath = ({ link }: Banner, menu: Menu) =>
+const bannerPath = ({ link }: Banner, menu: Menu, products: Product[]) =>
   link.type === "product"
-    ? productPath(link.value)
+    ? productPath(products.find((p) => p.id === link.value) ?? { id: link.value })
     : link.type === "line"
       ? menu.categories.find((c) => c.name === link.value)?.path
       : link.type === "points"
-        ? "/tai-khoan/diem"
+        ? PAGES.points
         : undefined;
 
 /** Hai khung nhỏ cạnh khung lớn: hai danh mục khác, kèm giá thấp nhất. */

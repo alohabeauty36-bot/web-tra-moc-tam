@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { usePath } from "@/hooks/usePath";
+import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { Loading, Notice } from "@/components/ui/Notice";
 import { messageOf } from "@/lib/api/error";
 import { session } from "@/lib/store/session";
 import { useReady } from "@/lib/store/stored";
+import { PAGES } from "@/lib/utils/urls";
 
 /** Phần cần đăng nhập. Chưa đăng nhập thì mời đăng nhập, xong quay lại đúng trang. */
 export function MembersOnly({
@@ -22,7 +23,7 @@ export function MembersOnly({
 }) {
   const ready = useReady();
   const me = session.use();
-  const path = usePath();
+  const path = usePathname();
   if (!ready) return <Loading />;
   if (me) return children;
   return (
@@ -32,7 +33,7 @@ export function MembersOnly({
         title="Bạn chưa đăng nhập"
         action={
           <>
-            <Link href={`/dang-nhap?ve=${path}`} className="btn btn-main">
+            <Link href={`${PAGES.login}?ve=${path}`} className="btn btn-main">
               Đăng nhập
             </Link>
             {extra}

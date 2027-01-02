@@ -14,6 +14,7 @@ import type {
   Store,
   Topic,
 } from "@/types/store";
+import { siteOf } from "@/lib/store/site";
 import { ApiError, readJson } from "./error";
 
 /** Số giây giữ dữ liệu trước khi hỏi lại máy chủ. Giá và tồn kho được máy chủ xét lại lúc đặt hàng. */
@@ -50,6 +51,8 @@ async function load<T>(path: string, fallback: T, soft = false): Promise<T> {
 
 /** null: cửa hàng đang đóng. */
 export const getStore = cache(() => load<Store | null>("/store", null));
+/** Giao diện web đặt ở trang quản trị. */
+export const getSite = cache(async () => siteOf(await getStore()));
 export const getCategories = cache(
   async () => (await load<{ items: Category[] }>("/store/categories", { items: [] })).items,
 );
@@ -89,6 +92,11 @@ export const getReviews = cache((id: string) =>
   load<ReviewPage | null>(`/store/products/${encodeURIComponent(id)}/reviews`, null, true),
 );
 export const getArticle = cache((id: number) => find<Article>(`/store/articles/${id}`));
+
+/** Địa chỉ cũ và địa chỉ đang dùng. Máy chủ bản cũ chưa có thì coi như không có gì. */
+export const getMoved = cache(
+  async () => (await find<{ items: { from: string; to: string }[] }>("/store/web/moved"))?.items ?? [],
+);
 
 /** Mọi bài viết, mới nhất trước, kèm các mục đang có bài. */
 export const getNews = cache(async (): Promise<{ items: ArticleCard[]; topics: Topic[] }> => {

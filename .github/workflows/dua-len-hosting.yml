@@ -37,6 +37,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Nhớ ảnh đã thu nhỏ để khỏi tải lại từ Google Drive; đầu tháng làm lại từ đầu
+      - id: thang
+        run: echo "ngay=$(date +%Y%m-%d)" >> "$GITHUB_OUTPUT"; echo "thang=$(date +%Y%m)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: .anh-da-lam
+          key: anh-${{ steps.thang.outputs.ngay }}
+          restore-keys: anh-${{ steps.thang.outputs.thang }}-
       - run: npm run build:html
       - run: node deploy/day-len.mjs
         env:

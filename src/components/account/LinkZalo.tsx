@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useSite } from "@/components/layout/SiteProvider";
 import { toast } from "@/components/ui/Toast";
 import { linkZalo } from "@/lib/api/client";
 import { messageOf } from "@/lib/api/error";
@@ -9,6 +10,7 @@ import { session } from "@/lib/store/session";
 /** Gộp đơn và điểm đã có trong Zalo bằng mã lấy ở Mini App. */
 export function LinkZalo({ onDone }: { onDone: () => void }) {
   const me = session.use();
+  const { name } = useSite();
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -38,8 +40,8 @@ export function LinkZalo({ onDone }: { onDone: () => void }) {
       <div className="flex-[1_1_300px]">
         <h2 className="card-title">Đã từng mua trong Zalo?</h2>
         <p className="text-muted">
-          Mở Mini App Trà Mộc Tâm, vào Tài khoản, bấm Nối với web để lấy mã. Nhập mã vào đây, điểm và đơn cũ sẽ gộp vào
-          tài khoản này.
+          Mở Mini App {name}, vào Tài khoản, bấm Nối với web để lấy mã. Nhập mã vào đây, điểm và đơn cũ sẽ gộp vào tài
+          khoản này.
         </p>
       </div>
       <div className="flex-[1_1_280px]">

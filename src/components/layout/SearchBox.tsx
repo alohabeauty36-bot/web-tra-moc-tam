@@ -1,9 +1,10 @@
 import Form from "next/form";
 import { Search } from "lucide-react";
+import { PAGES } from "@/lib/utils/urls";
 
 export const SearchBox = ({ id }: { id: string }) => (
   <Form
-    action="/tim-kiem"
+    action={PAGES.search}
     role="search"
     className="text-muted focus-within:ring-yellow rounded-btn flex min-w-0 flex-1 items-center overflow-hidden bg-white focus-within:ring-3"
   >

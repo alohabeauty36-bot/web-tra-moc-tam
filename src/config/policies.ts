@@ -1,4 +1,4 @@
-import { SITE } from "./site";
+import type { Site } from "@/types/site";
 
 /**
  * Bộ chính sách của cửa hàng, theo Luật Thương mại điện tử 122/2025/QH15 và Nghị định 248/2026/NĐ-CP (Điều 4 đến Điều 14),
@@ -24,17 +24,18 @@ export const CAM_KET = {
 export type Section = { title: string; items: string[] };
 export type Policy = { id: string; name: string; short: string; about: string; sections: Section[] };
 
-/** phone: lấy từ trang quản trị, chưa tải xong thì trống. */
-export function policies(phone = ""): Policy[] {
+/** site: liên hệ đặt ở trang quản trị. Chỉ cần danh sách tên thì bỏ trống. */
+export function policies(site?: Site): Policy[] {
   const c = CAM_KET;
-  const email = SITE.seller.email;
-  const contact = [
-    "nhắn Zalo cho cửa hàng (nút Nhắn Zalo ở cuối trang)",
-    phone && `gọi ${phone}`,
-    email && `gửi email tới ${email}`,
-  ]
-    .filter(Boolean)
-    .join(", hoặc ");
+  const { phone, email, zalo } = site ?? { phone: "", email: "", zalo: "" };
+  const contact =
+    [
+      zalo && "nhắn Zalo cho cửa hàng (nút Nhắn Zalo ở cuối trang)",
+      phone && `gọi ${phone}`,
+      email && `gửi email tới ${email}`,
+    ]
+      .filter(Boolean)
+      .join(", hoặc ") || "liên hệ cửa hàng";
   return [
     {
       id: "bao-mat",

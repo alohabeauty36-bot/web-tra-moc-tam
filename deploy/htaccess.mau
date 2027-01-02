@@ -8,10 +8,17 @@ AddDefaultCharset UTF-8
   RewriteEngine On
   # {REDIRECTS}
 
+  # Dữ liệu tải trước của từng trang, xem deploy/xuat-html.mjs
+  RewriteRule ^([a-z0-9-]+\.html)/(__next[^/]*\.txt)$ _next/trang/$1/$2 [L]
+
   # Danh sách file đã đẩy, chỉ dùng lúc cập nhật web
   RewriteRule ^\.web-files\.json$ - [F]
 
-  # Trang không có: địa chỉ cũ của danh mục, bài viết thì chuyển sang địa chỉ mới, còn lại báo 404
+  # Ảnh chưa chép vào web thì lấy từ Google Drive
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^anh/([A-Za-z0-9_-]+)-(\d+)\.webp$ https://drive.google.com/thumbnail?id=$1&sz=w$2 [R=302,L]
+
+  # Trang không có thì báo 404
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_URI} !^/(_next|\.well-known)/
@@ -25,6 +32,8 @@ AddDefaultCharset UTF-8
 
 # Chỉ áp cho trang HTML, để không đụng tới phần mềm khác nằm trong cùng hosting
 <IfModule mod_headers.c>
+  # Đường dẫn đổi đi rồi đổi về thì trình duyệt không được nhớ lần chuyển cũ
+  Header always set Cache-Control "no-cache" env=doi_link
   <FilesMatch "\.html$">
     # {HEADERS}
     Header set Cache-Control "no-cache"

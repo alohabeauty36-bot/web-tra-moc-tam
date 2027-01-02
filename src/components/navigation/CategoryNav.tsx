@@ -1,23 +1,27 @@
 "use client";
 
 import Link from "next/link";
-import { usePath } from "@/hooks/usePath";
+import { usePathname } from "next/navigation";
+import { useSite } from "@/components/layout/SiteProvider";
+import { shows } from "@/lib/store/site";
 import type { Menu } from "@/lib/store/menu";
+import { PAGES, splitPage } from "@/lib/utils/urls";
 
 /** Hàng danh mục dưới đầu trang, trên máy tính. Trang chủ đã có cột danh mục riêng nên không hiện. */
 export function CategoryNav({ menu }: { menu: Menu }) {
-  const path = usePath();
+  const path = usePathname();
+  const news = shows(useSite(), "news");
   if (path === "/") return null;
   const items = [
     ...menu.categories.map((c) => ({ ...c, sale: false })),
-    ...(menu.hasSale ? [{ name: "Đang giảm giá", path: "/giam-gia", sale: true }] : []),
-    { name: "Tin tức", path: "/tin-tuc", sale: false },
+    ...(menu.hasSale ? [{ name: "Đang giảm giá", path: PAGES.sale, sale: true }] : []),
+    ...(news ? [{ name: "Tin tức", path: PAGES.news, sale: false }] : []),
   ];
   return (
     <nav aria-label="Danh mục" className="hidden bg-white lg:block">
       <ul className="wrap flex gap-8 overflow-x-auto font-medium">
         {items.map((c) => {
-          const on = path === c.path || path.startsWith(`${c.path}/`);
+          const on = splitPage(path).base === c.path;
           return (
             <li key={c.path}>
               <Link

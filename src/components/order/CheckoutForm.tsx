@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { AddressFields } from "@/components/forms/AddressFields";
 import { Field, Select } from "@/components/forms/Field";
+import { useSite } from "@/components/layout/SiteProvider";
 import { Dialog } from "@/components/ui/Dialog";
 import { Alert, Loading, Notice } from "@/components/ui/Notice";
 import { Photo } from "@/components/ui/Photo";
@@ -12,12 +13,14 @@ import { Stepper } from "@/components/ui/Stepper";
 import { useCheckout } from "@/hooks/useCheckout";
 import { messageOf } from "@/lib/api/error";
 import { countOf, lineKey, removeLine, setQuantity } from "@/lib/store/cart";
+import { shows } from "@/lib/store/site";
 import { useReady } from "@/lib/store/stored";
 import { money } from "@/lib/utils/format";
-import { productPath } from "@/lib/utils/urls";
+import { PAGES, policyPath, productPath } from "@/lib/utils/urls";
 import { Totals } from "./Totals";
 
 export function CheckoutForm() {
+  const site = useSite();
   const ready = useReady();
   const { form, ...c } = useCheckout();
   const { lines, loading, error, reload, store } = c.details;
@@ -28,7 +31,7 @@ export function CheckoutForm() {
       <Notice
         title="Giỏ hàng đang trống"
         action={
-          <Link href="/san-pham" className="btn btn-main">
+          <Link href={PAGES.products} className="btn btn-main">
             Xem sản phẩm
           </Link>
         }
@@ -88,7 +91,7 @@ export function CheckoutForm() {
               </span>
               <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                 <div className="flex justify-between gap-2.5">
-                  <Link href={productPath(l.id)} className="font-medium hover:underline">
+                  <Link href={productPath(l)} className="font-medium hover:underline">
                     {l.name}
                   </Link>
                   <b className="font-semibold whitespace-nowrap">{money(l.price * l.quantity)}</b>
@@ -130,13 +133,13 @@ export function CheckoutForm() {
       </section>
 
       <div className="flex min-w-0 flex-col gap-3.5 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:gap-5">
-        {!c.me && (
+        {!c.me && shows(site, "login") && (
           <div className="rounded-card flex flex-wrap items-center gap-3.5 bg-white px-5 py-[18px]">
             <p className="min-w-60 flex-1">
               <b className="block text-[17px] font-semibold">Mua không cần tài khoản</b>
               <span className="text-muted text-[15px]">Đăng nhập nếu bạn muốn tích điểm, đổi quà và xem lại đơn.</span>
             </p>
-            <Link href="/dang-nhap?ve=/gio-hang" className="btn btn-line btn-sm">
+            <Link href={`${PAGES.login}?ve=${PAGES.cart}`} className="btn btn-line btn-sm">
               Đăng nhập
             </Link>
           </div>
@@ -263,7 +266,7 @@ export function CheckoutForm() {
         )}
         <p className="text-muted text-sm leading-[21px]">
           Bấm Đặt hàng là bạn đồng ý mua các món trên và đồng ý với{" "}
-          <Link href="/chinh-sach/thanh-toan" target="_blank" className="link">
+          <Link href={policyPath("thanh-toan")} target="_blank" className="link">
             chính sách của cửa hàng
           </Link>
           .

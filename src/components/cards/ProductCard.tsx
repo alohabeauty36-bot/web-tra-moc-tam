@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { useSite } from "@/components/layout/SiteProvider";
 import { Photo } from "@/components/ui/Photo";
 import { StarIcon } from "@/components/ui/Stars";
 import { useLiveCard } from "@/hooks/useLive";
+import { shows } from "@/lib/store/site";
 import { money, number, percentOff, score } from "@/lib/utils/format";
 import { productPath } from "@/lib/utils/urls";
 import type { Product } from "@/types/store";
@@ -24,7 +26,11 @@ export function ProductCard({
 }: Props) {
   const p = useLiveCard(product);
   const off = percentOff(p.price, p.old_price);
-  const facts = [p.rating?.total ? score(p.rating.average) : "", soldText(p.sold)].filter(Boolean).join(", ");
+  const site = useSite();
+  const rated = !!p.rating?.total && shows(site, "reviews");
+  const facts = [rated && p.rating ? score(p.rating.average) : "", shows(site, "sold") ? soldText(p.sold) : ""]
+    .filter(Boolean)
+    .join(", ");
   return (
     <article className="group rounded-card relative flex min-w-0 flex-col overflow-hidden bg-white transition-shadow hover:shadow-[0_6px_22px_rgb(23_33_28/0.14)]">
       <div className="bg-photo relative aspect-square">
@@ -53,7 +59,7 @@ export function ProductCard({
         </p>
         <Heading className="min-h-[42px] flex-1 text-[15px] leading-[21px] font-normal">
           <Link
-            href={productPath(p.id)}
+            href={productPath(p)}
             prefetch={false}
             className="group-hover:text-green-ink after:absolute after:inset-x-0 after:top-0 after:bottom-[68px]"
           >
@@ -71,7 +77,7 @@ export function ProductCard({
           </p>
         ) : (
           <p className="text-muted flex min-h-[22px] items-center gap-[5px] text-[13px] leading-[22px]">
-            {p.rating?.total ? <StarIcon size={15} /> : null}
+            {rated && <StarIcon size={15} />}
             {facts}
           </p>
         )}

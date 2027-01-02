@@ -3,6 +3,7 @@
 import { Heart, MessageCircle, PackageCheck, Share2, ShoppingBag, Truck } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useSite } from "@/components/layout/SiteProvider";
 import { soldText } from "@/components/cards/ProductCard";
 import { StarIcon } from "@/components/ui/Stars";
 import { Stepper } from "@/components/ui/Stepper";
@@ -10,14 +11,20 @@ import { toast } from "@/components/ui/Toast";
 import { useLiveDetail } from "@/hooks/useLive";
 import { addToCart, defaultVariant } from "@/lib/store/cart";
 import { favorites, toggleFavorite } from "@/lib/store/choices";
+import { shows } from "@/lib/store/site";
 import { money, number, percentOff, score } from "@/lib/utils/format";
 import type { Product } from "@/types/store";
+import { PAGES } from "@/lib/utils/urls";
 
-type Props = { product: Product; freeShipFrom: number; zalo: string };
+type Props = { product: Product; freeShipFrom: number };
 
 /** Giá, chọn loại, số lượng và nút mua. Trên điện thoại hai nút mua nằm cố định ở cuối màn hình. */
-export function BuyBox({ product, freeShipFrom, zalo }: Props) {
+export function BuyBox({ product, freeShipFrom }: Props) {
+  const site = useSite();
+  const { zalo } = site;
   const p = useLiveDetail(product);
+  const rated = !!p.rating?.total && shows(site, "reviews");
+  const sold = shows(site, "sold") && soldText(p.sold);
   const router = useRouter();
   const [variantId, setVariantId] = useState(() => defaultVariant(p)?.id);
   const [quantity, setQuantity] = useState(1);
@@ -32,16 +39,16 @@ export function BuyBox({ product, freeShipFrom, zalo }: Props) {
     if (!ok)
       toast("Giỏ đã đủ 50 loại hàng, đặt đơn này trước nhé", {
         bad: true,
-        link: { href: "/gio-hang", text: "Xem giỏ" },
+        link: { href: PAGES.cart, text: "Xem giỏ" },
       });
     return ok;
   };
   const addOnly = () =>
     add() &&
     toast(`Đã thêm ${number(quantity)} ${variant ? variant.name : "món"} vào giỏ`, {
-      link: { href: "/gio-hang", text: "Xem giỏ" },
+      link: { href: PAGES.cart, text: "Xem giỏ" },
     });
-  const buyNow = () => add() && router.push("/gio-hang");
+  const buyNow = () => add() && router.push(PAGES.cart);
   const share = async () => {
     const url = window.location.origin + window.location.pathname;
     try {
@@ -86,15 +93,15 @@ export function BuyBox({ product, freeShipFrom, zalo }: Props) {
             <Share2 aria-hidden size={22} />
           </button>
         </div>
-        {(!!p.rating?.total || soldText(p.sold)) && (
+        {(rated || sold) && (
           <p className="text-muted flex flex-wrap items-center gap-x-3 gap-y-1.5 max-lg:order-3">
-            {!!p.rating?.total && (
+            {rated && p.rating && (
               <a href="#danh-gia" className="flex items-center gap-[5px] hover:underline">
                 <StarIcon size={18} />
                 <b className="text-ink font-semibold">{score(p.rating.average)}</b> ({number(p.rating.total)} đánh giá)
               </a>
             )}
-            {soldText(p.sold) && <span>Đã bán {number(p.sold ?? 0)}</span>}
+            {sold && <span>Đã bán {number(p.sold ?? 0)}</span>}
           </p>
         )}
         <p aria-live="polite" className="flex flex-wrap items-center gap-x-3 gap-y-1 max-lg:order-1">

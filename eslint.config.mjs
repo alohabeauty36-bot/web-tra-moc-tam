@@ -6,5 +6,5 @@ export default defineConfig([
   ...nextVitals,
   ...nextTs,
   { files: ["server.js"], rules: { "@typescript-eslint/no-require-imports": "off" } },
-  globalIgnores([".next/**", "web-html/**", "next-env.d.ts"]),
+  globalIgnores([".next/**", "web-html/**", ".anh-da-lam/**", "next-env.d.ts"]),
 ]);

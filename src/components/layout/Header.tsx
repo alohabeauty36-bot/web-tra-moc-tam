@@ -1,21 +1,27 @@
 import { ReceiptText } from "lucide-react";
 import Link from "next/link";
 import { MobileMenu } from "@/components/navigation/MobileMenu";
-import { zaloUrl } from "@/config/site";
 import type { Menu } from "@/lib/store/menu";
 import { AccountLink, BackButton, CartLink } from "./HeaderActions";
 import { Logo } from "./Logo";
+import { Show } from "./SiteProvider";
 import { SearchBox } from "./SearchBox";
+import { PAGES } from "@/lib/utils/urls";
 
-export const Header = ({ menu, phone }: { menu: Menu; phone: string }) => (
+export const Header = ({ menu }: { menu: Menu }) => (
   <header className="bg-green text-white">
     <div className="wrap hidden items-center gap-8 py-4 lg:flex">
       <Logo />
       <SearchBox id="tim" />
-      <Link href="/don-hang" className="flex min-h-11 items-center gap-2 font-medium whitespace-nowrap hover:underline">
-        <ReceiptText aria-hidden size={22} />
-        Tra đơn hàng
-      </Link>
+      <Show part="lookup">
+        <Link
+          href={PAGES.lookup}
+          className="flex min-h-11 items-center gap-2 font-medium whitespace-nowrap hover:underline"
+        >
+          <ReceiptText aria-hidden size={22} />
+          Tra đơn hàng
+        </Link>
+      </Show>
       <AccountLink />
       <CartLink />
     </div>
@@ -30,7 +36,7 @@ export const Header = ({ menu, phone }: { menu: Menu; phone: string }) => (
       <div className="flex items-center gap-1">
         <BackButton />
         <SearchBox id="tim-dt" />
-        <MobileMenu menu={menu} zalo={zaloUrl(phone)} />
+        <MobileMenu menu={menu} />
       </div>
     </div>
   </header>
