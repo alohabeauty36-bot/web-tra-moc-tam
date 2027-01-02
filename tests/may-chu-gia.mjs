@@ -12,7 +12,13 @@ const product = (n) => ({
   in_stock: true,
   sold: n,
 });
-const detail = (n) => ({ ...product(n), description: "Trà thử.", images: [product(n).image] });
+const web = { blocks: [{ type: "text", text: "Mô tả riêng." }], faqs: [{ q: "Pha sao?", a: "250 ml nước." }] };
+const detail = (n) => ({
+  ...product(n),
+  description: "Trà thử.",
+  images: [product(n).image],
+  web: n === 1 ? web : undefined,
+});
 const card = {
   id: 1,
   title: "Cây sen",

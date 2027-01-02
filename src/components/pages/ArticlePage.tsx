@@ -4,13 +4,13 @@ import { ArticleRow } from "@/components/cards/ArticleCard";
 import { NewsNote } from "@/components/sections/NewsList";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Blocks } from "@/components/ui/Blocks";
 import { Photo } from "@/components/ui/Photo";
 import { getArticle, getNews, getSite } from "@/lib/api/server";
 import { article as articleLd } from "@/lib/seo/jsonld";
 import { pageMeta } from "@/lib/seo/metadata";
 import { date } from "@/lib/utils/format";
 import { articlePath, PAGES, topicPath } from "@/lib/utils/urls";
-import type { ArticleBlock } from "@/types/store";
 
 const load = async (id: number) => (await getArticle(id)) ?? notFound();
 
@@ -24,30 +24,6 @@ export async function articleMeta(id: number): Promise<Metadata> {
     image: a.image,
     article: { published: a.published_at, modified: a.updated_at },
   });
-}
-
-function Block({ block: b, title }: { block: ArticleBlock; title: string }) {
-  if (b.type === "heading") return <h2 className="mt-3 text-xl leading-7 font-bold md:text-2xl">{b.text}</h2>;
-  if (b.type === "list")
-    return (
-      <ul className="marker:text-green flex list-disc flex-col gap-1.5 pl-6">
-        {b.items.map((text, i) => (
-          <li key={i}>{text}</li>
-        ))}
-      </ul>
-    );
-  if (b.type === "image")
-    return (
-      <div className="bg-photo rounded-card relative aspect-[16/10] overflow-hidden">
-        <Photo
-          src={b.image}
-          alt={`Ảnh trong bài ${title}`}
-          sizes="(min-width: 800px) 760px, 100vw"
-          className="object-contain"
-        />
-      </div>
-    );
-  return <p className="whitespace-pre-line">{b.text}</p>;
 }
 
 export async function ArticlePage({ id }: { id: number }) {
@@ -80,9 +56,7 @@ export async function ArticlePage({ id }: { id: number }) {
             </div>
           )}
           {a.summary && <p className="font-medium">{a.summary}</p>}
-          {a.blocks.map((b, i) => (
-            <Block key={i} block={b} title={a.title} />
-          ))}
+          <Blocks blocks={a.blocks} title={a.title} />
           {a.source && (
             <p className="text-muted border-line border-t pt-4 text-sm whitespace-pre-line">
               Nguồn tham khảo: {a.source}

@@ -52,6 +52,7 @@ Mọi trang một cấp, đuôi `.html`. Đường dẫn sản phẩm, danh mụ
 
 - **Nội dung công khai** do máy chủ web dựng sẵn thành HTML và làm mới mỗi phút (`src/lib/api/server.ts`). Máy chủ App Shoppe tạm hỏng thì web vẫn giữ bản cũ.
 - **Web chạy được hai kiểu** từ cùng một bộ mã: bằng Node.js, hoặc xuất ra HTML cho hosting thường (`WEB_TINH=1`). Kiểu HTML thì trình duyệt hỏi lại giá và tồn kho (`src/hooks/useLive.ts`), GitHub xuất lại và đẩy lên hosting nửa giờ một lần (`.github/workflows/dua-len-hosting.yml`).
+- **Mô tả riêng và câu hỏi thường gặp** của sản phẩm viết ở trang quản trị, mở sản phẩm, tab Bán lẻ, phần Nội dung website và Câu hỏi thường gặp. Chưa viết thì web dùng mô tả chung với Shopee. Đổi xong thì xuất lại web.
 - **Giao diện** (tên, logo, màu, liên hệ, phần nào hiện, thứ tự trang chủ) đổi ở trang quản trị, menu **Website**. Mở lại web là thấy. Riêng tiêu đề, mô tả trên Google, ảnh chia sẻ và biểu tượng đổi ở lần xuất web kế tiếp.
 - **Ảnh Google Drive** ở kiểu HTML được chép vào `/anh/` theo từng cỡ (`deploy/anh.mjs`).
 - **Đơn hàng, tài khoản** do trình duyệt của khách hỏi thẳng máy chủ App Shoppe (`src/lib/api/client.ts`), máy chủ web không thấy thông tin khách.

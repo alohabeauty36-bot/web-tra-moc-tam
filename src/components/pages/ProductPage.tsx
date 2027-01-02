@@ -1,4 +1,4 @@
-import { ChevronRight } from "lucide-react";
+import { ChevronDown, ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -9,10 +9,12 @@ import { Gallery } from "@/components/product/Gallery";
 import { Reviews } from "@/components/product/Reviews";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Blocks } from "@/components/ui/Blocks";
 import { Photo } from "@/components/ui/Photo";
 import { getCatalog, getNews, getProduct, getReviews, getSite, getStore } from "@/lib/api/server";
 import { product as productLd } from "@/lib/seo/jsonld";
 import { pageMeta } from "@/lib/seo/metadata";
+import { describe } from "@/lib/store/description";
 import { loadMenu } from "@/lib/store/menu";
 import { money } from "@/lib/utils/format";
 import { articlePath, PAGES, productPath } from "@/lib/utils/urls";
@@ -23,7 +25,7 @@ export async function productMeta(id: string): Promise<Metadata> {
   const p = await load(id);
   return pageMeta({
     title: p.name,
-    description: `${p.name}, giá ${money(p.price)}. ${p.description}`,
+    description: `${p.name}, giá ${money(p.price)}. ${describe(p)}`,
     path: productPath(p),
     image: p.image,
   });
@@ -33,6 +35,7 @@ const RELATED = 4;
 
 export async function ProductPage({ id }: { id: string }) {
   const p = await load(id);
+  const { web, ...basic } = p;
   const [store, site, menu, catalog, reviews, news] = await Promise.all([
     getStore(),
     getSite(),
@@ -66,14 +69,18 @@ export async function ProductPage({ id }: { id: string }) {
       />
       <div className="grid items-start gap-0 lg:grid-cols-2 lg:gap-12">
         <Gallery images={p.images.length ? p.images : [p.image]} name={p.name} />
-        <BuyBox product={{ ...p }} freeShipFrom={store?.free_ship_from ?? 0} />
+        <BuyBox product={basic} freeShipFrom={store?.free_ship_from ?? 0} />
       </div>
       <div className={"grid items-start gap-3.5 lg:gap-6 lg:has-[>:nth-child(2)]:grid-cols-2"}>
         <section aria-labelledby="mo-ta" className="card flex min-w-0 flex-col gap-4">
           <h2 id="mo-ta" className="card-title">
             Mô tả sản phẩm
           </h2>
-          <p className="break-words whitespace-pre-line">{p.description}</p>
+          {web?.blocks.length ? (
+            <Blocks blocks={web.blocks} title={p.name} heading="h3" />
+          ) : (
+            <p className="break-words whitespace-pre-line">{p.description}</p>
+          )}
           <dl>
             {facts.map(([name, value]) => (
               <div key={name} className="border-line flex gap-4 border-t py-[11px]">
@@ -89,6 +96,22 @@ export async function ProductPage({ id }: { id: string }) {
           </Show>
         )}
       </div>
+      {!!web?.faqs.length && (
+        <section aria-labelledby="hoi-dap" className="card flex flex-col">
+          <h2 id="hoi-dap" className="card-title mb-2">
+            Câu hỏi thường gặp
+          </h2>
+          {web.faqs.map((f, i) => (
+            <details key={i} open={i === 0} className="group border-line border-t">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold [&::-webkit-details-marker]:hidden">
+                <h3 className="min-w-0 break-words">{f.q}</h3>
+                <ChevronDown aria-hidden size={20} className="flex-none group-open:rotate-180" />
+              </summary>
+              <p className="max-w-[75ch] pb-4 break-words whitespace-pre-line">{f.a}</p>
+            </details>
+          ))}
+        </section>
+      )}
       {!!p.plants?.length && (
         <section aria-labelledby="thao-moc" className="card flex flex-col gap-4">
           <h2 id="thao-moc" className="card-title">

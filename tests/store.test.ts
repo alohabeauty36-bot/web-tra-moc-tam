@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { describe } from "../src/lib/store/description.ts";
 import { filterProducts, searchProducts, type Filters } from "../src/lib/store/filters.ts";
 import { bestCoupon, couponReason, firstDiscount, isSameOrder, previewTotals } from "../src/lib/store/totals.ts";
 import { middles, nextAngle } from "../src/lib/store/wheel.ts";
@@ -110,4 +111,15 @@ test("vòng quay dừng đúng ô đã trúng và luôn quay tới", () => {
     assert.ok(Math.abs((next + middles(prizes)[slot]!) % 360) < 1e-9, "ô trúng nằm ở đỉnh");
     angle = next;
   }
+});
+
+test("mô tả cho Google lấy bản viết riêng cho web, chưa có thì dùng mô tả chung", () => {
+  const old = { description: "Mô tả Shopee." };
+  assert.equal(describe(old), "Mô tả Shopee.");
+  assert.equal(describe({ ...old, web: { blocks: [], faqs: [] } }), "Mô tả Shopee.");
+  const blocks = [
+    { type: "heading" as const, text: "Cách pha" },
+    { type: "text" as const, text: "Sen Tây Hồ." },
+  ];
+  assert.equal(describe({ ...old, web: { blocks, faqs: [] } }), "Sen Tây Hồ.");
 });

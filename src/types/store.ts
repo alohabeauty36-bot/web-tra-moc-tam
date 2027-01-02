@@ -59,6 +59,8 @@ export type ProductDetail = Product & {
   maker_name: string;
   maker_address: string;
   plants?: Plant[];
+  /** Nội dung viết riêng cho web. blocks trống thì dùng description. */
+  web?: { blocks: ArticleBlock[]; faqs: { q: string; a: string }[] };
 };
 export type Review = { id: number; name: string; stars: number; comment: string; variant: string; created_at: string };
 export type ReviewPage = Page<Review> & { summary: { average: number; total: number; stars: Record<string, number> } };

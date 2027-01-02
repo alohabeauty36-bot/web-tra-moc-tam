@@ -1,6 +1,7 @@
 import { SITE } from "@/config/site";
 import { clip } from "@/lib/utils/format";
 import { articlePath, PAGES, productPath } from "@/lib/utils/urls";
+import { describe } from "@/lib/store/description";
 import { shows } from "@/lib/store/site";
 import type { Site } from "@/types/site";
 import type { Article, Product, ProductDetail } from "@/types/store";
@@ -76,7 +77,7 @@ export const product = (p: ProductDetail, site: Site) => {
     name: p.name,
     url,
     image: p.images,
-    description: clip(p.description, 500),
+    description: clip(describe(p), 500),
     sku: p.id,
     category: p.product_line,
     brand: p.brand ? { "@type": "Brand", name: p.brand } : undefined,
