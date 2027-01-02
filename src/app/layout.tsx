@@ -8,7 +8,7 @@ import { CategoryNav } from "@/components/navigation/CategoryNav";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Notice } from "@/components/ui/Notice";
 import { Toast } from "@/components/ui/Toast";
-import { SITE } from "@/config/site";
+import { SITE, STATIC } from "@/config/site";
 import { getStore } from "@/lib/api/server";
 import { organization, website } from "@/lib/seo/jsonld";
 import { loadMenu } from "@/lib/store/menu";
@@ -35,6 +35,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html lang="vi" className={lexend.variable}>
       <body className="flex flex-col">
+        {/* Web tĩnh lấy ảnh thẳng từ Google Drive, nối trước để ảnh đầu trang hiện sớm hơn */}
+        {STATIC && <link rel="preconnect" href="https://drive.google.com" />}
+        {STATIC && <link rel="preconnect" href="https://lh3.googleusercontent.com" />}
         <a
           href="#noi-dung"
           className="btn btn-line sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-2 focus-visible:left-2 focus-visible:z-50"
