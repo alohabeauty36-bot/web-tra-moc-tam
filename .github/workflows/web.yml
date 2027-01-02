@@ -35,6 +35,12 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      - name: Xuất ra HTML với máy chủ giả
+        run: |
+          node tests/may-chu-gia.mjs &
+          NEXT_PUBLIC_API_URL=http://localhost:8787/v1 npm run build:html
+          test -f web-html/san-pham/tra-13/index.html && test -f web-html/san-pham/trang/2/index.html && test -f web-html/.htaccess
+          test -z "$(find web-html -name 'khong-co*')"
       - run: npm run build
       # Bản dựng sẵn cho hosting ít bộ nhớ. Địa chỉ web nằm trong bản dựng nên chỉ đóng gói khi đã khai địa chỉ thật.
       - if: github.event_name != 'pull_request' && vars.NEXT_PUBLIC_SITE_URL && vars.NEXT_PUBLIC_API_URL

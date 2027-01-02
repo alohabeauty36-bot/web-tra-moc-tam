@@ -11,9 +11,10 @@ import { pageMeta } from "@/lib/seo/metadata";
 import { date } from "@/lib/utils/format";
 import { articlePath, idOf, topicPath } from "@/lib/utils/urls";
 import type { ArticleBlock } from "@/types/store";
+import { articleParams } from "@/lib/store/params";
 
 export const revalidate = 60;
-export const generateStaticParams = () => [];
+export const generateStaticParams = articleParams;
 type Props = { params: Promise<{ slug: string }> };
 
 async function load(params: Props["params"]) {

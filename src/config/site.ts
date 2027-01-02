@@ -57,5 +57,8 @@ export const SITE = {
     !/^(localhost|[\d.]+|(dev|staging|test|thu)\..+|.+\.vercel\.app)$/.test(url_.hostname),
 } as const;
 
+/** Web xuất ra file HTML, không có máy chủ Node.js đứng sau. */
+export const STATIC = process.env.NEXT_PUBLIC_WEB_TINH === "1";
+
 /** Link nhắn Zalo cho cửa hàng, trống là chưa có. */
 export const zaloUrl = (phone: string) => SITE.zaloUrl || (phone ? `https://zalo.me/${phone.replace(/\D/g, "")}` : "");

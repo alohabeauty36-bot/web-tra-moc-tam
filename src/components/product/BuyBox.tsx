@@ -7,6 +7,7 @@ import { soldText } from "@/components/cards/ProductCard";
 import { StarIcon } from "@/components/ui/Stars";
 import { Stepper } from "@/components/ui/Stepper";
 import { toast } from "@/components/ui/Toast";
+import { useLiveDetail } from "@/hooks/useLive";
 import { addToCart, defaultVariant } from "@/lib/store/cart";
 import { favorites, toggleFavorite } from "@/lib/store/choices";
 import { money, number, percentOff, score } from "@/lib/utils/format";
@@ -15,7 +16,8 @@ import type { Product } from "@/types/store";
 type Props = { product: Product; freeShipFrom: number; zalo: string };
 
 /** Giá, chọn loại, số lượng và nút mua. Trên điện thoại hai nút mua nằm cố định ở cuối màn hình. */
-export function BuyBox({ product: p, freeShipFrom, zalo }: Props) {
+export function BuyBox({ product, freeShipFrom, zalo }: Props) {
+  const p = useLiveDetail(product);
   const router = useRouter();
   const [variantId, setVariantId] = useState(() => defaultVariant(p)?.id);
   const [quantity, setQuantity] = useState(1);

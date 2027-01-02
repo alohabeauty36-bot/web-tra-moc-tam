@@ -4,9 +4,10 @@ import { NewsList } from "@/components/sections/NewsList";
 import { SITE } from "@/config/site";
 import { pageMeta } from "@/lib/seo/metadata";
 import { pagePath } from "@/lib/utils/urls";
+import { newsPageParams } from "@/lib/store/params";
 
 export const revalidate = 60;
-export const generateStaticParams = () => [];
+export const generateStaticParams = newsPageParams;
 type Props = { params: Promise<{ page: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

@@ -3,10 +3,12 @@
 import Image from "next/image";
 import { useState } from "react";
 import { ImageOff } from "lucide-react";
+import { STATIC } from "@/config/site";
 
-const HOSTS = (process.env.NEXT_PUBLIC_IMAGE_HOSTS ?? "").split(",");
+const HOSTS = (process.env.NEXT_PUBLIC_IMAGE_HOSTS ?? "").split(",").filter((h) => !STATIC || h === "drive.google.com");
 /** Máy chủ ảnh chưa khai ở IMAGE_HOSTS thì hiện thẳng ảnh gốc, không qua bước thu nhỏ. */
-const canResize = (src: string) => src.startsWith("/") || (URL.canParse(src) && HOSTS.includes(new URL(src).host));
+const canResize = (src: string) =>
+  (!STATIC && src.startsWith("/")) || (URL.canParse(src) && HOSTS.includes(new URL(src).host));
 
 type Props = { src: string; alt: string; sizes: string; className?: string; eager?: boolean };
 

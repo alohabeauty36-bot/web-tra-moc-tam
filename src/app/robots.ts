@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/config/site";
 
+export const dynamic = "force-static";
+
 /**
  * Trang giỏ hàng, đơn hàng, tài khoản không chặn ở đây mà gắn thẻ noindex: chặn thì Google không đọc được thẻ đó.
  * Bản chạy thử thì chặn hết.

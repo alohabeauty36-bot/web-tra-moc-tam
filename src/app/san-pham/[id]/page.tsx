@@ -16,10 +16,10 @@ import { pageMeta } from "@/lib/seo/metadata";
 import { loadMenu } from "@/lib/store/menu";
 import { money } from "@/lib/utils/format";
 import { articlePath, productPath } from "@/lib/utils/urls";
+import { productParams } from "@/lib/store/params";
 
 export const revalidate = 60;
-/** Không dựng sẵn lúc build: trang được tạo khi có người mở lần đầu, rồi giữ lại. */
-export const generateStaticParams = () => [];
+export const generateStaticParams = productParams;
 type Props = { params: Promise<{ id: string }> };
 
 const load = async (params: Props["params"]) => (await getProduct(decodeURIComponent((await params).id))) ?? notFound();

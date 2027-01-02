@@ -5,10 +5,9 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { Notice } from "@/components/ui/Notice";
 import { Photo } from "@/components/ui/Photo";
 import { getNews } from "@/lib/api/server";
+import { NEWS_PER_PAGE as PER_PAGE } from "@/lib/store/params";
 import { date } from "@/lib/utils/format";
 import { articlePath, pagePath, topicPath } from "@/lib/utils/urls";
-
-const PER_PAGE = 11; // một bài lớn và mười bài nhỏ
 
 export const NewsNote = () => (
   <p className="text-muted text-sm">Bài viết để tham khảo, không thay lời khuyên của bác sĩ.</p>

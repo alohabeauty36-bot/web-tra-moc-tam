@@ -1,6 +1,6 @@
 {
   "name": "web-tra-moc-tam",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "private": true,
   "engines": {
     "node": ">=20.9.0"
@@ -12,7 +12,8 @@
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
-    "test": "node --test --experimental-strip-types \"tests/*.test.ts\""
+    "test": "node --test --experimental-strip-types \"tests/*.test.ts\"",
+    "build:html": "node --no-warnings --experimental-strip-types deploy/xuat-html.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.98.0",

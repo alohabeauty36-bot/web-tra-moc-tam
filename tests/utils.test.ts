@@ -1,8 +1,19 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { otherHost } from "../src/config/headers.ts";
 import { clip, date, dateTime, money, percentOff, score } from "../src/lib/utils/format.ts";
 import { addressText, type Province } from "../src/lib/utils/places.ts";
-import { articlePath, categoryPath, idOf, pagePath, safePath, slugify } from "../src/lib/utils/urls.ts";
+import imageLoader from "../src/lib/utils/image-loader.ts";
+import {
+  articlePath,
+  categoryPath,
+  idOf,
+  orderPath,
+  pagePath,
+  safePath,
+  slugify,
+  withSlash,
+} from "../src/lib/utils/urls.ts";
 import { checkoutSchema, errorsOf, lookupSchema } from "../src/lib/validations/checkout.ts";
 
 test("tiền, phần trăm, điểm sao", () => {
@@ -51,4 +62,26 @@ test("kiểm tra ô nhập khi đặt hàng", () => {
   assert.deepEqual(Object.keys(errorsOf(bad.error)).sort(), ["name", "phone"]);
   const code = lookupSchema.safeParse({ code: " dh27 01012477", phone: "0912345678" });
   assert.equal(code.success && code.data.code, "DH2701012477");
+});
+
+test("địa chỉ có dấu / cuối, trừ file và địa chỉ có tham số", () => {
+  assert.equal(withSlash("/"), "/");
+  assert.equal(withSlash("/san-pham/tra-nhai"), "/san-pham/tra-nhai/");
+  assert.equal(withSlash("/hinh/logo.png"), "/hinh/logo.png");
+  assert.equal(withSlash("/?gt=A"), "/?gt=A");
+  assert.equal(orderPath("DH12"), "/don-hang/xem/?ma=DH12");
+});
+
+test("ảnh Google Drive xin đúng cỡ, ảnh khác giữ nguyên", () => {
+  assert.equal(
+    imageLoader({ src: "https://drive.google.com/thumbnail?id=a&sz=w1000", width: 384 }),
+    "https://drive.google.com/thumbnail?id=a&sz=w384",
+  );
+  assert.equal(imageLoader({ src: "/hinh/a.webp", width: 384 }), "/hinh/a.webp");
+});
+
+test("bản www và không www về một địa chỉ", () => {
+  assert.equal(otherHost("https://tenmien.vn"), "www.tenmien.vn");
+  assert.equal(otherHost("https://www.tenmien.vn"), "tenmien.vn");
+  assert.equal(otherHost("http://localhost:3000"), null);
 });

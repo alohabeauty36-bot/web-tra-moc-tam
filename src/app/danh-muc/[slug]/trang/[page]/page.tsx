@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { ListingPage, pageOf } from "@/components/sections/ListingPage";
 import { categoryMeta, findCategory } from "@/lib/store/category";
+import { categoryPageParams } from "@/lib/store/params";
 
 export const revalidate = 60;
-export const generateStaticParams = () => [];
+export const generateStaticParams = categoryPageParams;
 type Props = { params: Promise<{ slug: string; page: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

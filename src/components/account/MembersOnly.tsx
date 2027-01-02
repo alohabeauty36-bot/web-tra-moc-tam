@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePath } from "@/hooks/usePath";
 import type { ReactNode } from "react";
 import { Loading, Notice } from "@/components/ui/Notice";
 import { messageOf } from "@/lib/api/error";
@@ -22,7 +22,7 @@ export function MembersOnly({
 }) {
   const ready = useReady();
   const me = session.use();
-  const path = usePathname();
+  const path = usePath();
   if (!ready) return <Loading />;
   if (me) return children;
   return (

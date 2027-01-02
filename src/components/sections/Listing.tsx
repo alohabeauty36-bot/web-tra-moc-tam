@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { ProductCard } from "@/components/cards/ProductCard";
 import { Dialog } from "@/components/ui/Dialog";
 import { Notice } from "@/components/ui/Notice";
+import { useLiveProducts } from "@/hooks/useLive";
 import { filterProducts, PER_PAGE, PRICES, SORTS, type Filters } from "@/lib/store/filters";
 import { pagePath } from "@/lib/utils/urls";
 import type { Product } from "@/types/store";
@@ -26,7 +27,8 @@ type Props = {
  * Lưới sản phẩm có lọc và sắp xếp. Máy chủ vẽ sẵn trang đầu nên Google đọc được; lọc chạy ngay trên máy khách,
  * không đổi địa chỉ, nên không sinh ra hàng loạt địa chỉ trùng nội dung.
  */
-export function Listing({ title, products, categories, start, page = 1, path, empty }: Props) {
+export function Listing({ title, products: built, categories, start, page = 1, path, empty }: Props) {
+  const products = useLiveProducts(built);
   const first = useMemo<Filters>(
     () => ({ lines: [], prices: [], sale: false, stock: false, sort: "ban-chay", ...start }),
     [start],
