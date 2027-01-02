@@ -10,7 +10,7 @@ Web bán hàng của Trà Mộc Tâm, viết bằng Next.js. Sản phẩm, đơn
 - `cai-dat.bat`: mở file cài đặt (`.env.local`) để sửa tên miền API, thông tin người bán, link Zalo. Lưu xong thì tắt web và chạy lại.
 - `dong-goi.bat`: xuất web ra HTML (`web-html.zip`) để tải lên hosting chỉ có PHP và HTML.
 
-Muốn đặt hàng thử: ở trang quản trị, **Bán lẻ, Cài đặt cửa hàng, Website bán hàng**, điền `http://localhost:3000`. Khi web lên mạng thì đổi thành tên miền thật. Đơn đặt thử là đơn thật trên máy chủ API, thử xong thì hủy.
+Muốn đặt hàng thử: ở trang quản trị, **Bán lẻ, Cài đặt cửa hàng, Kết nối**, điền `http://localhost:3000`. Khi web lên mạng thì đổi thành tên miền thật. Đơn đặt thử là đơn thật trên máy chủ API, thử xong thì hủy.
 
 **Gõ lệnh** (mọi máy):
 

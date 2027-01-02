@@ -64,7 +64,7 @@ export const checkApi = async (api, site) => {
     return `Máy chủ API báo lỗi ${res.status}. ${json?.error?.message ?? "Mở trang quản trị xem có lỗi gì không."}`;
   if (!json || !("google_client_id" in json)) return `${api} không phải máy chủ App Shoppe. ${edit}`;
   if (res.headers.get("access-control-allow-origin") !== site)
-    return `Máy chủ API chưa cho web này đặt hàng. Mở trang quản trị, Bán lẻ, Cài đặt cửa hàng, Website bán hàng, điền ${site} vào ô Địa chỉ website rồi lưu. Chưa làm thì vẫn xem được sản phẩm, chỉ chưa đặt hàng và tra đơn được.`;
+    return `Máy chủ API chưa cho web này đặt hàng. Mở trang quản trị, Bán lẻ, Cài đặt cửa hàng, Kết nối, điền ${site} vào ô Địa chỉ website rồi lưu. Chưa làm thì vẫn xem được sản phẩm, chỉ chưa đặt hàng và tra đơn được.`;
   return "";
 };
 

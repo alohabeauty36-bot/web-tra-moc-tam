@@ -12,7 +12,7 @@ Chọn một trong bốn cách. Cách nào cũng làm phần **Chuẩn bị** tr
 ## Chuẩn bị
 
 1. **Máy chủ App Shoppe** (repo `api_products`) phải đang chạy bản có API cho website (`/v1/store/web`), và chạy qua `https`.
-2. Trong trang quản trị: **Bán lẻ, Cài đặt cửa hàng, Website bán hàng**, dán địa chỉ web, ví dụ `https://tenmien.vn`. Không có dấu `/` ở cuối. Thiếu bước này thì khách không đặt hàng được, vì máy chủ chỉ nhận web đã khai.
+2. Trong trang quản trị: **Bán lẻ, Cài đặt cửa hàng, Kết nối**, dán địa chỉ web, ví dụ `https://tenmien.vn`. Không có dấu `/` ở cuối. Thiếu bước này thì khách không đặt hàng được, vì máy chủ chỉ nhận web đã khai.
 3. Đăng nhập Google (làm sau cũng được, chưa có thì khách vẫn mua không cần tài khoản):
    - Vào [Google Cloud Console](https://console.cloud.google.com/apis/credentials), tạo **OAuth client ID**, loại **Web application**.
    - Mục **Authorized JavaScript origins** điền địa chỉ web. Không cần điền Redirect URI.
