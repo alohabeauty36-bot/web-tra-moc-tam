@@ -1,4 +1,4 @@
-/** Giao diện web chủ cửa hàng đặt ở trang quản trị: Bán lẻ, tab Website. Khớp StoreSite.php bên api_products. */
+/** Giao diện web chủ cửa hàng đặt ở trang quản trị: menu Website. Khớp StoreSite.php bên api_products. */
 export const SECTIONS = ["hero", "categories", "benefits", "sale", "best", "news"] as const;
 export type SectionKey = (typeof SECTIONS)[number];
 export type Part =

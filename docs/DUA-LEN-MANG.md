@@ -12,7 +12,7 @@ Chọn một trong bốn cách. Cách nào cũng làm phần **Chuẩn bị** tr
 ## Chuẩn bị
 
 1. **Máy chủ App Shoppe** (repo `api_products`) phải đang chạy bản có API cho website (`/v1/store/web`), và chạy qua `https`.
-2. Trong trang quản trị: **Bán lẻ, Cài đặt cửa hàng, Kết nối**, dán địa chỉ web, ví dụ `https://tenmien.vn`. Không có dấu `/` ở cuối. Thiếu bước này thì khách không đặt hàng được, vì máy chủ chỉ nhận web đã khai.
+2. Trong trang quản trị: **Website, Kết nối**, dán địa chỉ web, ví dụ `https://tenmien.vn`. Không có dấu `/` ở cuối. Thiếu bước này thì khách không đặt hàng được, vì máy chủ chỉ nhận web đã khai.
 3. Đăng nhập Google (làm sau cũng được, chưa có thì khách vẫn mua không cần tài khoản):
    - Vào [Google Cloud Console](https://console.cloud.google.com/apis/credentials), tạo **OAuth client ID**, loại **Web application**.
    - Mục **Authorized JavaScript origins** điền địa chỉ web. Không cần điền Redirect URI.
@@ -57,7 +57,7 @@ Có sản phẩm, bài viết mới hoặc đổi cài đặt thì làm lại ha
 
 ### Cần biết
 
-- Đổi logo, tên, màu, ẩn hiện phần ở trang quản trị (**Bán lẻ → Website**) thì khách mở lại web là thấy, không cần xuất lại. Tiêu đề và mô tả trên Google, ảnh chia sẻ, biểu tượng thẻ trình duyệt thì đợi lần xuất kế tiếp.
+- Đổi logo, tên, màu, ẩn hiện phần ở trang quản trị (menu **Website**) thì khách mở lại web là thấy, không cần xuất lại. Tiêu đề và mô tả trên Google, ảnh chia sẻ, biểu tượng thẻ trình duyệt thì đợi lần xuất kế tiếp.
 - Ảnh từ Google Drive được thu nhỏ và chép vào web lúc xuất, nên trang mở nhanh hơn. Lần đầu lâu hơn vì phải tải hết ảnh. Ảnh sản phẩm vừa thêm thì tạm lấy từ Google Drive tới lần xuất sau. Xuất trên máy mình mà đổi ảnh nhưng web vẫn hiện ảnh cũ thì xóa thư mục `.anh-da-lam` rồi chạy lại `dong-goi.bat`.
 - `public_html` đang có web khác thì sao lưu trước. File `.htaccess` và `index.html` cũ sẽ bị ghi đè; cách A1 giữ bản cũ ở `.htaccess.cu`, `index.html.cu`.
 - Máy chủ API (repo `api_products`) để ở thư mục và tên miền con riêng, không chép web đè lên.

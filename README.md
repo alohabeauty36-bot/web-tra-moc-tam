@@ -10,7 +10,7 @@ Web bán hàng của Trà Mộc Tâm, viết bằng Next.js. Sản phẩm, đơn
 - `cai-dat.bat`: mở file cài đặt (`.env.local`) để sửa tên miền API, thông tin người bán, link Zalo. Lưu xong thì tắt web và chạy lại.
 - `dong-goi.bat`: xuất web ra HTML (`web-html.zip`) để tải lên hosting chỉ có PHP và HTML.
 
-Muốn đặt hàng thử: ở trang quản trị, **Bán lẻ, Cài đặt cửa hàng, Kết nối**, điền `http://localhost:3000`. Khi web lên mạng thì đổi thành tên miền thật. Đơn đặt thử là đơn thật trên máy chủ API, thử xong thì hủy.
+Muốn đặt hàng thử: ở trang quản trị, **Website, Kết nối**, điền `http://localhost:3000`. Khi web lên mạng thì đổi thành tên miền thật. Đơn đặt thử là đơn thật trên máy chủ API, thử xong thì hủy.
 
 **Gõ lệnh** (mọi máy):
 
@@ -50,7 +50,7 @@ npm run dev                    # mở http://localhost:3000
 
 - **Nội dung công khai** do máy chủ web dựng sẵn thành HTML và làm mới mỗi phút (`src/lib/api/server.ts`). Máy chủ App Shoppe tạm hỏng thì web vẫn giữ bản cũ.
 - **Web chạy được hai kiểu** từ cùng một bộ mã: bằng Node.js, hoặc xuất ra HTML cho hosting thường (`WEB_TINH=1`). Kiểu HTML thì trình duyệt hỏi lại giá và tồn kho (`src/hooks/useLive.ts`), GitHub xuất lại và đẩy lên hosting nửa giờ một lần (`.github/workflows/dua-len-hosting.yml`).
-- **Giao diện** (tên, logo, màu, liên hệ, phần nào hiện, thứ tự trang chủ) đổi ở trang quản trị, **Bán lẻ → Website**. Mở lại web là thấy. Riêng tiêu đề, mô tả trên Google, ảnh chia sẻ và biểu tượng đổi ở lần xuất web kế tiếp.
+- **Giao diện** (tên, logo, màu, liên hệ, phần nào hiện, thứ tự trang chủ) đổi ở trang quản trị, menu **Website**. Mở lại web là thấy. Riêng tiêu đề, mô tả trên Google, ảnh chia sẻ và biểu tượng đổi ở lần xuất web kế tiếp.
 - **Ảnh Google Drive** ở kiểu HTML được chép vào `/anh/` theo từng cỡ (`deploy/anh.mjs`).
 - **Đơn hàng, tài khoản** do trình duyệt của khách hỏi thẳng máy chủ App Shoppe (`src/lib/api/client.ts`), máy chủ web không thấy thông tin khách.
 - **Giỏ hàng, yêu thích, địa chỉ, phiên đăng nhập** nằm trong bộ nhớ trình duyệt của khách (`src/lib/store/`).
