@@ -14,8 +14,9 @@ export async function categoryMeta(category: Category, page: number): Promise<Me
     .join("; ");
   const from = items.length ? ` Giá từ ${money(Math.min(...items.map((p) => p.price)))}.` : "";
   return pageMeta({
-    title: page > 1 ? `${category.name}, trang ${page}` : category.name,
+    title: `${category.web?.title || category.name}${page > 1 ? `, trang ${page}` : ""}`,
     description: ({ name: shop }) =>
+      (page === 1 && category.web?.description) ||
       `${category.name} ở ${shop}${page > 1 ? `, trang ${page}` : ""}: ${items.length} món.${from} ${names}`,
     path: pagePath(categoryPath(category), page),
     image: items[0]?.image,

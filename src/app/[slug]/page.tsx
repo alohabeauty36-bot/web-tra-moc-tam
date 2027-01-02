@@ -38,7 +38,15 @@ async function find(params: Props["params"]): Promise<View> {
   if (category)
     return {
       meta: () => categoryMeta(category, page),
-      body: <ListingPage title={category.name} path={base} start={{ lines: [category.name] }} page={page} />,
+      body: (
+        <ListingPage
+          title={category.name}
+          path={base}
+          start={{ lines: [category.name] }}
+          page={page}
+          about={page === 1 ? category.web?.blocks : undefined}
+        />
+      ),
     };
   if (page > 1) {
     const more = `, trang ${page}`;

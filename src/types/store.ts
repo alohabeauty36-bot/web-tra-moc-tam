@@ -20,7 +20,13 @@ export type Store = {
 /** Vòng quay. rate: phần trăm trúng, cộng lại bằng 100. days: số ngày dùng mã. */
 export type Wheel = { prizes: { discount: number; min_goods: number; rate: number }[]; days: number };
 /** slug: đường dẫn trên web đặt ở trang quản trị. */
-export type Category = { id: number; name: string; slug?: string };
+/** web: nội dung chủ viết cho trang danh mục, ô trống thì web tự ghi. Máy chủ bản cũ không có. */
+export type Category = {
+  id: number;
+  name: string;
+  slug?: string;
+  web?: { title: string; description: string; blocks: ArticleBlock[] };
+};
 export type Variant = {
   id: number;
   name: string;
