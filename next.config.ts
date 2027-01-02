@@ -25,7 +25,13 @@ const config: NextConfig = {
         distDir: "web-html",
         // Tên bản cố định: dữ liệu không đổi thì file không đổi, khỏi đẩy lại lên hosting
         generateBuildId: () => "web",
-        images: { loader: "custom", loaderFile: "./src/lib/utils/image-loader.ts" },
+        images: {
+          loader: "custom",
+          loaderFile: "./src/lib/utils/image-loader.ts",
+          // Ít cỡ hơn mặc định, vì mỗi cỡ là một file phải đẩy lên hosting
+          deviceSizes: [640, 828, 1280],
+          imageSizes: [96, 192, 384],
+        },
       }
     : {
         images: {

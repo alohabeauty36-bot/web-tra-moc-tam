@@ -1,7 +1,8 @@
-/** Web tĩnh không có máy chủ thu nhỏ ảnh, nên xin Google Drive đúng cỡ cần dùng. Ảnh trong web thì giữ nguyên. */
+/**
+ * Web tĩnh không có máy chủ thu nhỏ ảnh. Ảnh Google Drive được deploy/anh.mjs chép sẵn vào /anh/ theo từng cỡ.
+ * Ảnh chưa chép (sản phẩm vừa thêm) thì .htaccess chuyển sang Google Drive, nên vẫn hiện.
+ */
 export default function imageLoader({ src, width }: { src: string; width: number }) {
-  if (!src.startsWith("https://drive.google.com/thumbnail")) return src;
-  const url = new URL(src);
-  url.searchParams.set("sz", `w${width}`);
-  return url.href;
+  const id = /^https:\/\/drive\.google\.com\/thumbnail\?(?:.*&)?id=([\w-]+)/.exec(src)?.[1];
+  return id ? `/anh/${id}-${width}.webp` : src;
 }

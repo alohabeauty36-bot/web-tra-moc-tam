@@ -11,6 +11,10 @@ AddDefaultCharset UTF-8
   # Danh sách file đã đẩy, chỉ dùng lúc cập nhật web
   RewriteRule ^\.web-files\.json$ - [F]
 
+  # Ảnh chưa chép vào web thì lấy từ Google Drive
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^anh/([A-Za-z0-9_-]+)-(\d+)\.webp$ https://drive.google.com/thumbnail?id=$1&sz=w$2 [R=302,L]
+
   # Trang không có: địa chỉ cũ của danh mục, bài viết thì chuyển sang địa chỉ mới, còn lại báo 404
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

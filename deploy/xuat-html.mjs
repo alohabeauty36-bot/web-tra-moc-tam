@@ -58,6 +58,10 @@ for (const entry of readdirSync(OUT, { recursive: true }).sort().reverse())
   if (/(^|[\\/])khong-co(\.\w+)?$/.test(entry)) rmSync(join(OUT, entry), { recursive: true, force: true });
 for (const copy of ["404", "_not-found"]) rmSync(join(OUT, copy), { recursive: true, force: true }); // đã có 404.html
 
+// Nạp sau khi cài thư viện, vì file này cần sharp
+const { copyImages } = await import("./anh.mjs");
+await copyImages(ROOT, OUT);
+
 // Cấu hình cho Apache, LiteSpeed
 const { protocol, host } = new URL(site);
 const esc = (text) => text.replaceAll(".", "\\.");

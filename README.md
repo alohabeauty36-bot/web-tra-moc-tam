@@ -50,6 +50,7 @@ npm run dev                    # mở http://localhost:3000
 
 - **Nội dung công khai** do máy chủ web dựng sẵn thành HTML và làm mới mỗi phút (`src/lib/api/server.ts`). Máy chủ App Shoppe tạm hỏng thì web vẫn giữ bản cũ.
 - **Web chạy được hai kiểu** từ cùng một bộ mã: bằng Node.js, hoặc xuất ra HTML cho hosting thường (`WEB_TINH=1`). Kiểu HTML thì trình duyệt hỏi lại giá và tồn kho (`src/hooks/useLive.ts`), GitHub xuất lại và đẩy lên hosting nửa giờ một lần (`.github/workflows/dua-len-hosting.yml`).
+- **Ảnh Google Drive** ở kiểu HTML được chép vào `/anh/` theo từng cỡ (`deploy/anh.mjs`).
 - **Đơn hàng, tài khoản** do trình duyệt của khách hỏi thẳng máy chủ App Shoppe (`src/lib/api/client.ts`), máy chủ web không thấy thông tin khách.
 - **Giỏ hàng, yêu thích, địa chỉ, phiên đăng nhập** nằm trong bộ nhớ trình duyệt của khách (`src/lib/store/`).
 - **Chính sách**: `src/config/policies.ts`, cùng nội dung với Mini App. Đổi cách bán thì sửa cả hai.

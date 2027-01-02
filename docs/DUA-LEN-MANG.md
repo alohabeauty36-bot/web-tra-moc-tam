@@ -57,6 +57,7 @@ Có sản phẩm, bài viết mới hoặc đổi cài đặt thì làm lại ha
 
 ### Cần biết
 
+- Ảnh từ Google Drive được thu nhỏ và chép vào web lúc xuất, nên trang mở nhanh hơn. Lần đầu lâu hơn vì phải tải hết ảnh. Ảnh sản phẩm vừa thêm thì tạm lấy từ Google Drive tới lần xuất sau. Xuất trên máy mình mà đổi ảnh nhưng web vẫn hiện ảnh cũ thì xóa thư mục `.anh-da-lam` rồi chạy lại `dong-goi.bat`.
 - `public_html` đang có web khác thì sao lưu trước. File `.htaccess` và `index.html` cũ sẽ bị ghi đè; cách A1 giữ bản cũ ở `.htaccess.cu`, `index.html.cu`.
 - Máy chủ API (repo `api_products`) để ở thư mục và tên miền con riêng, không chép web đè lên.
 - Bật SSL cho tên miền trong trang quản lý hosting trước khi mở web.

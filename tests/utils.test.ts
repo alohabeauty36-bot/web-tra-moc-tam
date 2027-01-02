@@ -72,10 +72,10 @@ test("địa chỉ có dấu / cuối, trừ file và địa chỉ có tham số
   assert.equal(orderPath("DH12"), "/don-hang/xem/?ma=DH12");
 });
 
-test("ảnh Google Drive xin đúng cỡ, ảnh khác giữ nguyên", () => {
+test("ảnh Google Drive lấy bản đã chép vào web, ảnh khác giữ nguyên", () => {
   assert.equal(
-    imageLoader({ src: "https://drive.google.com/thumbnail?id=a&sz=w1000", width: 384 }),
-    "https://drive.google.com/thumbnail?id=a&sz=w384",
+    imageLoader({ src: "https://drive.google.com/thumbnail?id=a_B-1&sz=w1000", width: 384 }),
+    "/anh/a_B-1-384.webp",
   );
   assert.equal(imageLoader({ src: "/hinh/a.webp", width: 384 }), "/hinh/a.webp");
 });
