@@ -31,7 +31,9 @@ const card = {
 const list = (items, more) => ({ page: 1, total_pages: 1, items, ...more });
 const routes = {
   "/store": { name: "Trà Mộc Tâm", phone: "0900000000", free_ship_from: 300000, wheel: null },
-  "/store/categories": { items: [{ id: 1, name: "Trà" }] },
+  "/store/categories": {
+    items: [{ id: 1, name: "Trà", web: { title: "Trà hoa", description: "", blocks: web.blocks } }],
+  },
   "/store/banners": { items: [] },
   "/store/best-sellers": { items: [product(1)] },
   "/store/products": list(Array.from({ length: 13 }, (_, i) => product(i + 1))),

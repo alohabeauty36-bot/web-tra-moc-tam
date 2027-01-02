@@ -1,17 +1,19 @@
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { getCatalog } from "@/lib/api/server";
+import { Blocks } from "@/components/ui/Blocks";
+import { getCatalog, getSite } from "@/lib/api/server";
 import { itemList } from "@/lib/seo/jsonld";
 import { loadMenu } from "@/lib/store/menu";
 import { filterProducts, PER_PAGE, type Filters } from "@/lib/store/filters";
+import type { ArticleBlock } from "@/types/store";
 import { Listing } from "./Listing";
 
-type Props = { title: string; path: string; start?: Partial<Filters>; page?: number };
+type Props = { title: string; path: string; start?: Partial<Filters>; page?: number; about?: ArticleBlock[] };
 
 /** Khung chung của trang danh mục, trang tất cả sản phẩm và trang giảm giá. */
-export async function ListingPage({ title, path, start, page = 1 }: Props) {
-  const [catalog, menu] = await Promise.all([getCatalog(), loadMenu()]);
+export async function ListingPage({ title, path, start, page = 1, about }: Props) {
+  const [catalog, menu, site] = await Promise.all([getCatalog(), loadMenu(), getSite()]);
   const list = filterProducts(catalog, {
     lines: [],
     prices: [],
@@ -33,6 +35,16 @@ export async function ListingPage({ title, path, start, page = 1 }: Props) {
         page={page}
         path={path}
       />
+      {!!about?.length && (
+        <section aria-labelledby="gioi-thieu" className="card flex flex-col gap-4">
+          <h2 id="gioi-thieu" className="card-title">
+            {title} ở {site.name}
+          </h2>
+          <div className="flex max-w-[75ch] flex-col gap-3">
+            <Blocks blocks={about} title={title} heading="h3" />
+          </div>
+        </section>
+      )}
       {items.length > 0 && <JsonLd data={itemList(items)} />}
     </main>
   );
